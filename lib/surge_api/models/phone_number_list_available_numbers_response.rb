@@ -17,19 +17,23 @@ module SurgeAPI
       required :number, String
 
       # @!attribute type
-      #   Whether the phone number is local or toll-free
+      #   The inventory type of the available phone number. Purchased Australian mobile
+      #   numbers use the local type.
       #
       #   @return [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type]
       required :type, enum: -> { SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type }
 
       # @!method initialize(country:, number:, type:)
+      #   Some parameter documentations has been truncated, see
+      #   {SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse} for more details.
+      #
       #   A phone number available for purchase from Surge inventory
       #
       #   @param country [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Country] ISO country code for the phone number
       #
       #   @param number [String] The phone number in E.164 format
       #
-      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type] Whether the phone number is local or toll-free
+      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type] The inventory type of the available phone number. Purchased Australian mobile nu
 
       # ISO country code for the phone number
       #
@@ -39,12 +43,14 @@ module SurgeAPI
 
         US = :US
         CA = :CA
+        AU = :AU
 
         # @!method self.values
         #   @return [Array<Symbol>]
       end
 
-      # Whether the phone number is local or toll-free
+      # The inventory type of the available phone number. Purchased Australian mobile
+      # numbers use the local type.
       #
       # @see SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse#type
       module Type
@@ -52,6 +58,7 @@ module SurgeAPI
 
         LOCAL = :local
         TOLL_FREE = :toll_free
+        MOBILE = :mobile
 
         # @!method self.values
         #   @return [Array<Symbol>]

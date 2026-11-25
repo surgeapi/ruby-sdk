@@ -76,10 +76,10 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
     end
   end
 
-  def test_list_available_numbers_required_params
+  def test_list_available_numbers
     skip("Mock server tests are disabled")
 
-    response = @surge.phone_numbers.list_available_numbers("acct_01j9a43avnfqzbjfch6pygv1td", type: :local)
+    response = @surge.phone_numbers.list_available_numbers("acct_01j9a43avnfqzbjfch6pygv1td")
 
     assert_pattern do
       response => SurgeAPI::Internal::Cursor

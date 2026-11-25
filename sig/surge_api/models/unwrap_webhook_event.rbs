@@ -2,6 +2,7 @@ module SurgeAPI
   module Models
     type unwrap_webhook_event =
       SurgeAPI::CallEndedWebhookEvent
+      | SurgeAPI::CallFlowEventCreatedWebhookEvent
       | SurgeAPI::CampaignApprovedWebhookEvent
       | SurgeAPI::CampaignRejectedWebhookEvent
       | SurgeAPI::CampaignSubmittedWebhookEvent

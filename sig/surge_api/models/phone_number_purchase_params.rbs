@@ -4,6 +4,7 @@ module SurgeAPI
       {
         account_id: String,
         area_code: String,
+        country: SurgeAPI::Models::PhoneNumberPurchaseParams::country,
         latitude: Float,
         longitude: Float,
         metadata: ::Hash[Symbol, String],
@@ -22,6 +23,12 @@ module SurgeAPI
       attr_reader area_code: String?
 
       def area_code=: (String) -> String
+
+      attr_reader country: SurgeAPI::Models::PhoneNumberPurchaseParams::country?
+
+      def country=: (
+        SurgeAPI::Models::PhoneNumberPurchaseParams::country
+      ) -> SurgeAPI::Models::PhoneNumberPurchaseParams::country
 
       attr_reader latitude: Float?
 
@@ -52,6 +59,7 @@ module SurgeAPI
       def initialize: (
         account_id: String,
         ?area_code: String,
+        ?country: SurgeAPI::Models::PhoneNumberPurchaseParams::country,
         ?latitude: Float,
         ?longitude: Float,
         ?metadata: ::Hash[Symbol, String],
@@ -64,6 +72,7 @@ module SurgeAPI
       def to_hash: -> {
         account_id: String,
         area_code: String,
+        country: SurgeAPI::Models::PhoneNumberPurchaseParams::country,
         latitude: Float,
         longitude: Float,
         metadata: ::Hash[Symbol, String],
@@ -73,13 +82,26 @@ module SurgeAPI
         request_options: SurgeAPI::RequestOptions
       }
 
-      type type_ = :local | :toll_free
+      type country = :US | :CA | :AU
+
+      module Country
+        extend SurgeAPI::Internal::Type::Enum
+
+        US: :US
+        CA: :CA
+        AU: :AU
+
+        def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberPurchaseParams::country]
+      end
+
+      type type_ = :local | :toll_free | :mobile
 
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
         LOCAL: :local
         TOLL_FREE: :toll_free
+        MOBILE: :mobile
 
         def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberPurchaseParams::type_]
       end

@@ -26,6 +26,22 @@ module SurgeAPI
       sig { params(area_code: String).void }
       attr_writer :area_code
 
+      # ISO country code for inventory. AU requires an approved Australia registration
+      # and searches mobile numbers only.
+      sig do
+        returns(
+          T.nilable(SurgeAPI::PhoneNumberPurchaseParams::Country::OrSymbol)
+        )
+      end
+      attr_reader :country
+
+      sig do
+        params(
+          country: SurgeAPI::PhoneNumberPurchaseParams::Country::OrSymbol
+        ).void
+      end
+      attr_writer :country
+
       # Latitude to search for nearby phone numbers. Must be used with longitude. If
       # provided without type, type will be inferred as 'local'.
       sig { returns(T.nilable(Float)) }
@@ -65,8 +81,8 @@ module SurgeAPI
       sig { params(phone_number: String).void }
       attr_writer :phone_number
 
-      # Whether the phone number is local or toll-free. Can be omitted if area_code or
-      # latitude/longitude are provided.
+      # Number type to search for. Defaults to mobile for AU. For US and Canada, the
+      # type can be inferred from area_code or latitude and longitude.
       sig do
         returns(T.nilable(SurgeAPI::PhoneNumberPurchaseParams::Type::OrSymbol))
       end
@@ -81,6 +97,7 @@ module SurgeAPI
         params(
           account_id: String,
           area_code: String,
+          country: SurgeAPI::PhoneNumberPurchaseParams::Country::OrSymbol,
           latitude: Float,
           longitude: Float,
           metadata: T::Hash[Symbol, String],
@@ -96,6 +113,9 @@ module SurgeAPI
         # The desired area code for this phone number. If provided without type, the type
         # will be inferred.
         area_code: nil,
+        # ISO country code for inventory. AU requires an approved Australia registration
+        # and searches mobile numbers only.
+        country: nil,
         # Latitude to search for nearby phone numbers. Must be used with longitude. If
         # provided without type, type will be inferred as 'local'.
         latitude: nil,
@@ -110,8 +130,8 @@ module SurgeAPI
         # The exact phone number to purchase in E.164 format. When provided, all other
         # search parameters are ignored.
         phone_number: nil,
-        # Whether the phone number is local or toll-free. Can be omitted if area_code or
-        # latitude/longitude are provided.
+        # Number type to search for. Defaults to mobile for AU. For US and Canada, the
+        # type can be inferred from area_code or latitude and longitude.
         type: nil,
         request_options: {}
       )
@@ -122,6 +142,7 @@ module SurgeAPI
           {
             account_id: String,
             area_code: String,
+            country: SurgeAPI::PhoneNumberPurchaseParams::Country::OrSymbol,
             latitude: Float,
             longitude: Float,
             metadata: T::Hash[Symbol, String],
@@ -135,8 +156,35 @@ module SurgeAPI
       def to_hash
       end
 
-      # Whether the phone number is local or toll-free. Can be omitted if area_code or
-      # latitude/longitude are provided.
+      # ISO country code for inventory. AU requires an approved Australia registration
+      # and searches mobile numbers only.
+      module Country
+        extend SurgeAPI::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, SurgeAPI::PhoneNumberPurchaseParams::Country)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        US =
+          T.let(:US, SurgeAPI::PhoneNumberPurchaseParams::Country::TaggedSymbol)
+        CA =
+          T.let(:CA, SurgeAPI::PhoneNumberPurchaseParams::Country::TaggedSymbol)
+        AU =
+          T.let(:AU, SurgeAPI::PhoneNumberPurchaseParams::Country::TaggedSymbol)
+
+        sig do
+          override.returns(
+            T::Array[SurgeAPI::PhoneNumberPurchaseParams::Country::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # Number type to search for. Defaults to mobile for AU. For US and Canada, the
+      # type can be inferred from area_code or latitude and longitude.
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
@@ -151,6 +199,11 @@ module SurgeAPI
         TOLL_FREE =
           T.let(
             :toll_free,
+            SurgeAPI::PhoneNumberPurchaseParams::Type::TaggedSymbol
+          )
+        MOBILE =
+          T.let(
+            :mobile,
             SurgeAPI::PhoneNumberPurchaseParams::Type::TaggedSymbol
           )
 

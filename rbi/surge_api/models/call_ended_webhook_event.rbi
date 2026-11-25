@@ -88,8 +88,10 @@ module SurgeAPI
         sig { returns(Time) }
         attr_accessor :initiated_at
 
-        # The status of the call. For inbound embedded-phone calls, `no_answer` means no
-        # embedded user answered, even if the caller reached voicemail.
+        # The status of the call. `blocked` means the account's blocked contacts list
+        # rejected the caller before answering, with zero duration and zero billable
+        # minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+        # answered, even if the caller reached voicemail.
         sig do
           returns(SurgeAPI::CallEndedWebhookEvent::Data::Status::TaggedSymbol)
         end
@@ -129,8 +131,10 @@ module SurgeAPI
           duration:,
           # When the call was initiated
           initiated_at:,
-          # The status of the call. For inbound embedded-phone calls, `no_answer` means no
-          # embedded user answered, even if the caller reached voicemail.
+          # The status of the call. `blocked` means the account's blocked contacts list
+          # rejected the caller before answering, with zero duration and zero billable
+          # minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+          # answered, even if the caller reached voicemail.
           status:,
           # The E.164 phone number of the caller
           from: nil,
@@ -159,8 +163,10 @@ module SurgeAPI
         def to_hash
         end
 
-        # The status of the call. For inbound embedded-phone calls, `no_answer` means no
-        # embedded user answered, even if the caller reached voicemail.
+        # The status of the call. `blocked` means the account's blocked contacts list
+        # rejected the caller before answering, with zero duration and zero billable
+        # minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+        # answered, even if the caller reached voicemail.
         module Status
           extend SurgeAPI::Internal::Type::Enum
 
@@ -170,6 +176,11 @@ module SurgeAPI
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+          BLOCKED =
+            T.let(
+              :blocked,
+              SurgeAPI::CallEndedWebhookEvent::Data::Status::TaggedSymbol
+            )
           BUSY =
             T.let(
               :busy,

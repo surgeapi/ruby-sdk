@@ -1,0 +1,30 @@
+module SurgeAPI
+  module Models
+    type blocked_contact =
+      { id: String, created_at: Time, phone_number: String, reason: String? }
+
+    class BlockedContact < SurgeAPI::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor created_at: Time
+
+      attr_accessor phone_number: String
+
+      attr_accessor reason: String?
+
+      def initialize: (
+        id: String,
+        created_at: Time,
+        phone_number: String,
+        reason: String?
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        phone_number: String,
+        reason: String?
+      }
+    end
+  end
+end

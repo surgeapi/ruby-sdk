@@ -63,16 +63,19 @@ module SurgeAPI
 
       # Browse purchasable phone numbers from Surge inventory before buying.
       #
+      # Use country=AU to browse Australian mobile numbers with an approved Australia
+      # registration.
+      #
       # Pagination cursors are always null for now.
       sig do
         params(
           account_id: String,
-          type: SurgeAPI::PhoneNumberListAvailableNumbersParams::Type::OrSymbol,
           after: String,
           area_code: String,
           before: String,
           country:
             SurgeAPI::PhoneNumberListAvailableNumbersParams::Country::OrSymbol,
+          type: SurgeAPI::PhoneNumberListAvailableNumbersParams::Type::OrSymbol,
           request_options: SurgeAPI::RequestOptions::OrHash
         ).returns(
           SurgeAPI::Internal::Cursor[
@@ -83,17 +86,18 @@ module SurgeAPI
       def list_available_numbers(
         # The account ID to list available phone numbers for.
         account_id,
-        # Whether to search for local or toll-free numbers.
-        type:,
         # Cursor for forward pagination. Use the next_cursor from a previous response.
         after: nil,
-        # Filter by 3-digit area code.
+        # Filter by 3-digit area code for US and Canadian numbers.
         area_code: nil,
         # Cursor for backward pagination. Use the previous_cursor from a previous
         # response.
         before: nil,
         # ISO country code to search in.
         country: nil,
+        # Number type to search for. For US and Canada, specify local or toll_free, or
+        # supply an area code to infer the type. Defaults to mobile for AU.
+        type: nil,
         request_options: {}
       )
       end
@@ -106,6 +110,7 @@ module SurgeAPI
         params(
           account_id: String,
           area_code: String,
+          country: SurgeAPI::PhoneNumberPurchaseParams::Country::OrSymbol,
           latitude: Float,
           longitude: Float,
           metadata: T::Hash[Symbol, String],
@@ -121,6 +126,9 @@ module SurgeAPI
         # The desired area code for this phone number. If provided without type, the type
         # will be inferred.
         area_code: nil,
+        # ISO country code for inventory. AU requires an approved Australia registration
+        # and searches mobile numbers only.
+        country: nil,
         # Latitude to search for nearby phone numbers. Must be used with longitude. If
         # provided without type, type will be inferred as 'local'.
         latitude: nil,
@@ -135,8 +143,8 @@ module SurgeAPI
         # The exact phone number to purchase in E.164 format. When provided, all other
         # search parameters are ignored.
         phone_number: nil,
-        # Whether the phone number is local or toll-free. Can be omitted if area_code or
-        # latitude/longitude are provided.
+        # Number type to search for. Defaults to mobile for AU. For US and Canada, the
+        # type can be inferred from area_code or latitude and longitude.
         type: nil,
         request_options: {}
       )

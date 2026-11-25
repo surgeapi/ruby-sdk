@@ -125,4 +125,28 @@ class SurgeAPI::Test::Resources::AccountsTest < SurgeAPI::Test::ResourceTest
       }
     end
   end
+
+  def test_retrieve_usage_required_params
+    skip("Mock server tests are disabled")
+
+    response =
+      @surge.accounts.retrieve_usage(
+        "acct_01j9a43avnfqzbjfch6pygv1td",
+        end_time: "2026-04-09T16:03:00Z",
+        start_time: "2026-04-09T15:03:00Z"
+      )
+
+    assert_pattern do
+      response => SurgeAPI::AccountUsage
+    end
+
+    assert_pattern do
+      response => {
+        end_time: Time,
+        line_items: ^(SurgeAPI::Internal::Type::ArrayOf[SurgeAPI::AccountUsage::LineItem]),
+        start_time: Time,
+        total: String
+      }
+    end
+  end
 end

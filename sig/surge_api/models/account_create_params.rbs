@@ -234,13 +234,14 @@ module SurgeAPI
           end
         end
 
-        type identifier_type = :ein | :cbn | :vat
+        type identifier_type = :ein | :cbn | :canadian_registry_id | :vat
 
         module IdentifierType
           extend SurgeAPI::Internal::Type::Enum
 
           EIN: :ein
           CBN: :cbn
+          CANADIAN_REGISTRY_ID: :canadian_registry_id
           VAT: :vat
 
           def self?.values: -> ::Array[SurgeAPI::Models::AccountCreateParams::Organization::identifier_type]

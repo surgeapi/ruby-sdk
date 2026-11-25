@@ -56,33 +56,33 @@ module SurgeAPI
       }
 
       type consent_flow =
-        SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember0
-        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1
-        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember2
-        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember3
+        SurgeAPI::TollFreeCampaignParams::ConsentFlow::Verbal
+        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm
+        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::Text
+        | SurgeAPI::TollFreeCampaignParams::ConsentFlow::PaperForm
 
       module ConsentFlow
         extend SurgeAPI::Internal::Type::Union
 
-        type union_member0 =
+        type verbal =
           {
             script: String,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::type_
           }
 
-        class UnionMember0 < SurgeAPI::Internal::Type::BaseModel
+        class Verbal < SurgeAPI::Internal::Type::BaseModel
           attr_accessor script: String
 
-          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::type_
+          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::type_
 
           def initialize: (
             script: String,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::type_
           ) -> void
 
           def to_hash: -> {
             script: String,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::type_
           }
 
           type type_ = :verbal
@@ -92,45 +92,45 @@ module SurgeAPI
 
             VERBAL: :verbal
 
-            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::type_]
+            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::type_]
           end
         end
 
-        type union_member1 =
+        type web_form =
           {
-            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::owner,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::type_,
+            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::owner,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::type_,
             form_url: String,
-            screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot
+            screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot
           }
 
-        class UnionMember1 < SurgeAPI::Internal::Type::BaseModel
-          attr_accessor owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::owner
+        class WebForm < SurgeAPI::Internal::Type::BaseModel
+          attr_accessor owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::owner
 
-          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::type_
+          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::type_
 
           attr_reader form_url: String?
 
           def form_url=: (String) -> String
 
-          attr_reader screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot?
+          attr_reader screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot?
 
           def screenshot=: (
-            SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot
-          ) -> SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot
+            SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot
+          ) -> SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot
 
           def initialize: (
-            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::owner,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::type_,
+            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::owner,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::type_,
             ?form_url: String,
-            ?screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot
+            ?screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot
           ) -> void
 
           def to_hash: -> {
-            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::owner,
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::type_,
+            owner: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::owner,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::type_,
             form_url: String,
-            screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot
+            screenshot: SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot
           }
 
           type owner = :brand | :platform
@@ -141,7 +141,7 @@ module SurgeAPI
             BRAND: :brand
             PLATFORM: :platform
 
-            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::owner]
+            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::owner]
           end
 
           type type_ = :web_form
@@ -151,18 +151,18 @@ module SurgeAPI
 
             WEB_FORM: :web_form
 
-            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::type_]
+            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::type_]
           end
 
           type screenshot =
             {
-              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::reason,
+              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::reason,
               urls: ::Array[String],
               reason_other: String
             }
 
           class Screenshot < SurgeAPI::Internal::Type::BaseModel
-            attr_accessor reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::reason
+            attr_accessor reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::reason
 
             attr_accessor urls: ::Array[String]
 
@@ -171,13 +171,13 @@ module SurgeAPI
             def reason_other=: (String) -> String
 
             def initialize: (
-              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::reason,
+              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::reason,
               urls: ::Array[String],
               ?reason_other: String
             ) -> void
 
             def to_hash: -> {
-              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::reason,
+              reason: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::reason,
               urls: ::Array[String],
               reason_other: String
             }
@@ -191,22 +191,22 @@ module SurgeAPI
               UNDER_CONSTRUCTION: :under_construction
               OTHER: :other
 
-              def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::reason]
+              def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::reason]
             end
           end
         end
 
-        type union_member2 =
+        type text =
           {
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::type_,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::type_,
             keywords: ::Array[String]
           }
 
-        class UnionMember2 < SurgeAPI::Internal::Type::BaseModel
+        class Text < SurgeAPI::Internal::Type::BaseModel
           attr_accessor file_urls: ::Array[String]
 
-          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::type_
+          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::type_
 
           attr_reader keywords: ::Array[String]?
 
@@ -214,13 +214,13 @@ module SurgeAPI
 
           def initialize: (
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::type_,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::type_,
             ?keywords: ::Array[String]
           ) -> void
 
           def to_hash: -> {
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::type_,
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::type_,
             keywords: ::Array[String]
           }
 
@@ -231,29 +231,29 @@ module SurgeAPI
 
             TEXT: :text
 
-            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::type_]
+            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::type_]
           end
         end
 
-        type union_member3 =
+        type paper_form =
           {
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::type_
           }
 
-        class UnionMember3 < SurgeAPI::Internal::Type::BaseModel
+        class PaperForm < SurgeAPI::Internal::Type::BaseModel
           attr_accessor file_urls: ::Array[String]
 
-          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::type_
+          attr_accessor type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::type_
 
           def initialize: (
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::type_
           ) -> void
 
           def to_hash: -> {
             file_urls: ::Array[String],
-            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::type_
+            type: SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::type_
           }
 
           type type_ = :paper_form
@@ -263,7 +263,7 @@ module SurgeAPI
 
             PAPER_FORM: :paper_form
 
-            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::type_]
+            def self?.values: -> ::Array[SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::type_]
           end
         end
 

@@ -63,8 +63,10 @@ module SurgeAPI
         required :initiated_at, Time
 
         # @!attribute status
-        #   The status of the call. For inbound embedded-phone calls, `no_answer` means no
-        #   embedded user answered, even if the caller reached voicemail.
+        #   The status of the call. `blocked` means the account's blocked contacts list
+        #   rejected the caller before answering, with zero duration and zero billable
+        #   minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+        #   answered, even if the caller reached voicemail.
         #
         #   @return [Symbol, SurgeAPI::Models::CallEndedWebhookEvent::Data::Status]
         required :status, enum: -> { SurgeAPI::CallEndedWebhookEvent::Data::Status }
@@ -101,7 +103,7 @@ module SurgeAPI
         #
         #   @param initiated_at [Time] When the call was initiated
         #
-        #   @param status [Symbol, SurgeAPI::Models::CallEndedWebhookEvent::Data::Status] The status of the call. For inbound embedded-phone calls, `no_answer` means no e
+        #   @param status [Symbol, SurgeAPI::Models::CallEndedWebhookEvent::Data::Status] The status of the call. `blocked` means the account's blocked contacts list reje
         #
         #   @param from [String, nil] The E.164 phone number of the caller
         #
@@ -109,13 +111,16 @@ module SurgeAPI
         #
         #   @param to [String, nil] The E.164 phone number of the callee
 
-        # The status of the call. For inbound embedded-phone calls, `no_answer` means no
-        # embedded user answered, even if the caller reached voicemail.
+        # The status of the call. `blocked` means the account's blocked contacts list
+        # rejected the caller before answering, with zero duration and zero billable
+        # minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+        # answered, even if the caller reached voicemail.
         #
         # @see SurgeAPI::Models::CallEndedWebhookEvent::Data#status
         module Status
           extend SurgeAPI::Internal::Type::Enum
 
+          BLOCKED = :blocked
           BUSY = :busy
           CANCELED = :canceled
           COMPLETED = :completed

@@ -10,10 +10,10 @@ module SurgeAPI
           consent_flows:
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember0::OrHash,
-                SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::OrHash,
-                SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember2::OrHash,
-                SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember3::OrHash
+                SurgeAPI::TollFreeCampaignParams::ConsentFlow::Verbal::OrHash,
+                SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::OrHash,
+                SurgeAPI::TollFreeCampaignParams::ConsentFlow::Text::OrHash,
+                SurgeAPI::TollFreeCampaignParams::ConsentFlow::PaperForm::OrHash
               )
             ],
           description: String,
@@ -67,10 +67,10 @@ module SurgeAPI
           consent_flows:
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::OrHash
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::OrHash
               )
             ],
           description: String,

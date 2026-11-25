@@ -20,6 +20,8 @@ module SurgeAPI
 
     attr_reader blasts: SurgeAPI::Resources::Blasts
 
+    attr_reader blocked_contacts: SurgeAPI::Resources::BlockedContacts
+
     attr_reader campaigns: SurgeAPI::Resources::Campaigns
 
     attr_reader contacts: SurgeAPI::Resources::Contacts

@@ -1,0 +1,133 @@
+module SurgeAPI
+  module Models
+    type account_usage =
+      {
+        end_time: Time,
+        line_items: ::Array[SurgeAPI::AccountUsage::LineItem],
+        start_time: Time,
+        total: String
+      }
+
+    class AccountUsage < SurgeAPI::Internal::Type::BaseModel
+      attr_accessor end_time: Time
+
+      attr_accessor line_items: ::Array[SurgeAPI::AccountUsage::LineItem]
+
+      attr_accessor start_time: Time
+
+      attr_accessor total: String
+
+      def initialize: (
+        end_time: Time,
+        line_items: ::Array[SurgeAPI::AccountUsage::LineItem],
+        start_time: Time,
+        total: String
+      ) -> void
+
+      def to_hash: -> {
+        end_time: Time,
+        line_items: ::Array[SurgeAPI::AccountUsage::LineItem],
+        start_time: Time,
+        total: String
+      }
+
+      type line_item =
+        {
+          category: SurgeAPI::Models::AccountUsage::LineItem::category,
+          count: Integer,
+          item: String,
+          total_price: String,
+          unit: SurgeAPI::Models::AccountUsage::LineItem::unit,
+          unit_price: String
+        }
+
+      class LineItem < SurgeAPI::Internal::Type::BaseModel
+        attr_accessor category: SurgeAPI::Models::AccountUsage::LineItem::category
+
+        attr_accessor count: Integer
+
+        attr_accessor item: String
+
+        attr_accessor total_price: String
+
+        attr_accessor unit: SurgeAPI::Models::AccountUsage::LineItem::unit
+
+        attr_accessor unit_price: String
+
+        def initialize: (
+          category: SurgeAPI::Models::AccountUsage::LineItem::category,
+          count: Integer,
+          item: String,
+          total_price: String,
+          unit: SurgeAPI::Models::AccountUsage::LineItem::unit,
+          unit_price: String
+        ) -> void
+
+        def to_hash: -> {
+          category: SurgeAPI::Models::AccountUsage::LineItem::category,
+          count: Integer,
+          item: String,
+          total_price: String,
+          unit: SurgeAPI::Models::AccountUsage::LineItem::unit,
+          unit_price: String
+        }
+
+        type category =
+          :sms
+          | :mms
+          | :secure_messages
+          | :voice
+          | :phone_numbers
+          | :number_lookups
+          | :recording
+          | :campaigns
+          | :registrations
+          | :verifications
+
+        module Category
+          extend SurgeAPI::Internal::Type::Enum
+
+          SMS: :sms
+          MMS: :mms
+          SECURE_MESSAGES: :secure_messages
+          VOICE: :voice
+          PHONE_NUMBERS: :phone_numbers
+          NUMBER_LOOKUPS: :number_lookups
+          RECORDING: :recording
+          CAMPAIGNS: :campaigns
+          REGISTRATIONS: :registrations
+          VERIFICATIONS: :verifications
+
+          def self?.values: -> ::Array[SurgeAPI::Models::AccountUsage::LineItem::category]
+        end
+
+        type unit =
+          :segment
+          | :message
+          | :minute
+          | :phone_number
+          | :lookup
+          | :campaign
+          | :brand
+          | :verification
+          | :fee
+
+        module Unit
+          extend SurgeAPI::Internal::Type::Enum
+
+          SEGMENT: :segment
+          MESSAGE: :message
+          MINUTE: :minute
+          PHONE_NUMBER: :phone_number
+          LOOKUP: :lookup
+          CAMPAIGN: :campaign
+          BRAND: :brand
+          VERIFICATION: :verification
+          FEE: :fee
+
+          def self?.values: -> ::Array[SurgeAPI::Models::AccountUsage::LineItem::unit]
+        end
+      end
+    end
+  end
+end

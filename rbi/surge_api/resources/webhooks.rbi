@@ -11,6 +11,7 @@ module SurgeAPI
         ).returns(
           T.any(
             SurgeAPI::CallEndedWebhookEvent,
+            SurgeAPI::CallFlowEventCreatedWebhookEvent,
             SurgeAPI::CampaignApprovedWebhookEvent,
             SurgeAPI::CampaignRejectedWebhookEvent,
             SurgeAPI::CampaignSubmittedWebhookEvent,

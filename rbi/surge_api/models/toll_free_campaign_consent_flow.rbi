@@ -9,19 +9,19 @@ module SurgeAPI
       Variants =
         T.type_alias do
           T.any(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0,
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1,
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2,
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3,
-            SurgeAPI::TollFreeCampaignConsentFlow::Type
+            SurgeAPI::TollFreeCampaignConsentFlow::Verbal,
+            SurgeAPI::TollFreeCampaignConsentFlow::WebForm,
+            SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot,
+            SurgeAPI::TollFreeCampaignConsentFlow::Text,
+            SurgeAPI::TollFreeCampaignConsentFlow::PaperForm
           )
         end
 
-      class UnionMember0 < SurgeAPI::Internal::Type::BaseModel
+      class Verbal < SurgeAPI::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
             T.any(
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0,
+              SurgeAPI::TollFreeCampaignConsentFlow::Verbal,
               SurgeAPI::Internal::AnyHash
             )
           end
@@ -31,7 +31,7 @@ module SurgeAPI
 
         sig do
           returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type::TaggedSymbol
+            SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type::TaggedSymbol
           )
         end
         attr_accessor :type
@@ -39,8 +39,7 @@ module SurgeAPI
         sig do
           params(
             script: String,
-            type:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type::OrSymbol
+            type: SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type::OrSymbol
           ).returns(T.attached_class)
         end
         def self.new(script:, type:)
@@ -51,7 +50,7 @@ module SurgeAPI
             {
               script: String,
               type:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type::TaggedSymbol
             }
           )
         end
@@ -63,23 +62,20 @@ module SurgeAPI
 
           TaggedSymbol =
             T.type_alias do
-              T.all(
-                Symbol,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type
-              )
+              T.all(Symbol, SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type)
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
           VERBAL =
             T.let(
               :verbal,
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type::TaggedSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type::TaggedSymbol
             )
 
           sig do
             override.returns(
               T::Array[
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::Verbal::Type::TaggedSymbol
               ]
             )
           end
@@ -88,11 +84,11 @@ module SurgeAPI
         end
       end
 
-      class UnionMember1 < SurgeAPI::Internal::Type::BaseModel
+      class WebForm < SurgeAPI::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
             T.any(
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1,
+              SurgeAPI::TollFreeCampaignConsentFlow::WebForm,
               SurgeAPI::Internal::AnyHash
             )
           end
@@ -102,7 +98,7 @@ module SurgeAPI
 
         sig do
           returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type::TaggedSymbol
+            SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type::TaggedSymbol
           )
         end
         attr_accessor :type
@@ -110,8 +106,7 @@ module SurgeAPI
         sig do
           params(
             form_url: String,
-            type:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type::OrSymbol
+            type: SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type::OrSymbol
           ).returns(T.attached_class)
         end
         def self.new(form_url:, type:)
@@ -122,7 +117,7 @@ module SurgeAPI
             {
               form_url: String,
               type:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type::TaggedSymbol
             }
           )
         end
@@ -136,7 +131,7 @@ module SurgeAPI
             T.type_alias do
               T.all(
                 Symbol,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type
+                SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type
               )
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -144,13 +139,13 @@ module SurgeAPI
           WEB_FORM =
             T.let(
               :web_form,
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type::TaggedSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type::TaggedSymbol
             )
 
           sig do
             override.returns(
               T::Array[
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebForm::Type::TaggedSymbol
               ]
             )
           end
@@ -159,18 +154,18 @@ module SurgeAPI
         end
       end
 
-      class UnionMember2 < SurgeAPI::Internal::Type::BaseModel
+      class WebFormScreenshot < SurgeAPI::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
             T.any(
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2,
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot,
               SurgeAPI::Internal::AnyHash
             )
           end
 
         sig do
           returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot
+            SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot
           )
         end
         attr_reader :screenshot
@@ -178,14 +173,14 @@ module SurgeAPI
         sig do
           params(
             screenshot:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::OrHash
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::OrHash
           ).void
         end
         attr_writer :screenshot
 
         sig do
           returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type::TaggedSymbol
+            SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type::TaggedSymbol
           )
         end
         attr_accessor :type
@@ -193,9 +188,9 @@ module SurgeAPI
         sig do
           params(
             screenshot:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::OrHash,
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::OrHash,
             type:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type::OrSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type::OrSymbol
           ).returns(T.attached_class)
         end
         def self.new(screenshot:, type:)
@@ -205,9 +200,9 @@ module SurgeAPI
           override.returns(
             {
               screenshot:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot,
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot,
               type:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type::TaggedSymbol
             }
           )
         end
@@ -218,14 +213,14 @@ module SurgeAPI
           OrHash =
             T.type_alias do
               T.any(
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot,
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot,
                 SurgeAPI::Internal::AnyHash
               )
             end
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol
             )
           end
           attr_accessor :reason
@@ -239,7 +234,7 @@ module SurgeAPI
           sig do
             params(
               reason:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::OrSymbol,
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::OrSymbol,
               reason_other: String
             ).returns(T.attached_class)
           end
@@ -250,7 +245,7 @@ module SurgeAPI
             override.returns(
               {
                 reason:
-                  SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol,
+                  SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol,
                 reason_other: String
               }
             )
@@ -265,7 +260,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason
+                  SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -273,23 +268,23 @@ module SurgeAPI
             BEHIND_LOGIN =
               T.let(
                 :behind_login,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol
               )
             UNDER_CONSTRUCTION =
               T.let(
                 :under_construction,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol
               )
             OTHER =
               T.let(
                 :other,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Screenshot::Reason::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Screenshot::Reason::TaggedSymbol
                 ]
               )
             end
@@ -305,7 +300,7 @@ module SurgeAPI
             T.type_alias do
               T.all(
                 Symbol,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type
               )
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -313,13 +308,13 @@ module SurgeAPI
           WEB_FORM =
             T.let(
               :web_form,
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type::TaggedSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type::TaggedSymbol
             )
 
           sig do
             override.returns(
               T::Array[
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::Type::TaggedSymbol
               ]
             )
           end
@@ -328,18 +323,18 @@ module SurgeAPI
         end
       end
 
-      class UnionMember3 < SurgeAPI::Internal::Type::BaseModel
+      class Text < SurgeAPI::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
             T.any(
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3,
+              SurgeAPI::TollFreeCampaignConsentFlow::Text,
               SurgeAPI::Internal::AnyHash
             )
           end
 
         sig do
           returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type::TaggedSymbol
+            SurgeAPI::TollFreeCampaignConsentFlow::Text::Type::TaggedSymbol
           )
         end
         attr_accessor :type
@@ -352,8 +347,7 @@ module SurgeAPI
 
         sig do
           params(
-            type:
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type::OrSymbol,
+            type: SurgeAPI::TollFreeCampaignConsentFlow::Text::Type::OrSymbol,
             keywords: T::Array[String]
           ).returns(T.attached_class)
         end
@@ -364,8 +358,71 @@ module SurgeAPI
           override.returns(
             {
               type:
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type::TaggedSymbol,
+                SurgeAPI::TollFreeCampaignConsentFlow::Text::Type::TaggedSymbol,
               keywords: T::Array[String]
+            }
+          )
+        end
+        def to_hash
+        end
+
+        module Type
+          extend SurgeAPI::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, SurgeAPI::TollFreeCampaignConsentFlow::Text::Type)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TEXT =
+            T.let(
+              :text,
+              SurgeAPI::TollFreeCampaignConsentFlow::Text::Type::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                SurgeAPI::TollFreeCampaignConsentFlow::Text::Type::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+      end
+
+      class PaperForm < SurgeAPI::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              SurgeAPI::TollFreeCampaignConsentFlow::PaperForm,
+              SurgeAPI::Internal::AnyHash
+            )
+          end
+
+        sig do
+          returns(
+            SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type::TaggedSymbol
+          )
+        end
+        attr_accessor :type
+
+        sig do
+          params(
+            type:
+              SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type::OrSymbol
+          ).returns(T.attached_class)
+        end
+        def self.new(type:)
+        end
+
+        sig do
+          override.returns(
+            {
+              type:
+                SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type::TaggedSymbol
             }
           )
         end
@@ -379,83 +436,21 @@ module SurgeAPI
             T.type_alias do
               T.all(
                 Symbol,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type
+                SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type
               )
-            end
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          TEXT =
-            T.let(
-              :text,
-              SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type::TaggedSymbol
-            )
-
-          sig do
-            override.returns(
-              T::Array[
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::Type::TaggedSymbol
-              ]
-            )
-          end
-          def self.values
-          end
-        end
-      end
-
-      class Type < SurgeAPI::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              SurgeAPI::TollFreeCampaignConsentFlow::Type,
-              SurgeAPI::Internal::AnyHash
-            )
-          end
-
-        sig do
-          returns(
-            SurgeAPI::TollFreeCampaignConsentFlow::Type::Type::TaggedSymbol
-          )
-        end
-        attr_accessor :type
-
-        sig do
-          params(
-            type: SurgeAPI::TollFreeCampaignConsentFlow::Type::Type::OrSymbol
-          ).returns(T.attached_class)
-        end
-        def self.new(type:)
-        end
-
-        sig do
-          override.returns(
-            {
-              type:
-                SurgeAPI::TollFreeCampaignConsentFlow::Type::Type::TaggedSymbol
-            }
-          )
-        end
-        def to_hash
-        end
-
-        module Type
-          extend SurgeAPI::Internal::Type::Enum
-
-          TaggedSymbol =
-            T.type_alias do
-              T.all(Symbol, SurgeAPI::TollFreeCampaignConsentFlow::Type::Type)
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
           PAPER_FORM =
             T.let(
               :paper_form,
-              SurgeAPI::TollFreeCampaignConsentFlow::Type::Type::TaggedSymbol
+              SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type::TaggedSymbol
             )
 
           sig do
             override.returns(
               T::Array[
-                SurgeAPI::TollFreeCampaignConsentFlow::Type::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::Type::TaggedSymbol
               ]
             )
           end

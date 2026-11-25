@@ -9,7 +9,7 @@ module SurgeAPI
       #
       # @param account_id [String] The account for which the toll-free campaign should be created.
       #
-      # @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3>]
+      # @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm>]
       #
       # @param description [String] An explanation of how the toll-free number will be used.
       #
@@ -68,7 +68,7 @@ module SurgeAPI
       #
       # @param campaign_id [String] The toll-free campaign ID to update.
       #
-      # @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3>]
+      # @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm>]
       #
       # @param description [String] An explanation of how the toll-free number will be used.
       #

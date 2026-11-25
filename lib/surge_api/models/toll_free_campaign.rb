@@ -12,7 +12,7 @@ module SurgeAPI
 
       # @!attribute consent_flows
       #
-      #   @return [Array<SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember3, SurgeAPI::Models::TollFreeCampaignConsentFlow::Type>]
+      #   @return [Array<SurgeAPI::Models::TollFreeCampaignConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignConsentFlow::WebFormScreenshot, SurgeAPI::Models::TollFreeCampaignConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignConsentFlow::PaperForm>]
       required :consent_flows,
                -> { SurgeAPI::Internal::Type::ArrayOf[union: SurgeAPI::TollFreeCampaignConsentFlow] }
 
@@ -63,7 +63,7 @@ module SurgeAPI
       #
       #   @param id [String] The toll-free campaign ID
       #
-      #   @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignConsentFlow::UnionMember3, SurgeAPI::Models::TollFreeCampaignConsentFlow::Type>]
+      #   @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignConsentFlow::WebFormScreenshot, SurgeAPI::Models::TollFreeCampaignConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignConsentFlow::PaperForm>]
       #
       #   @param description [String, nil]
       #

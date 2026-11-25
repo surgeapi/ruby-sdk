@@ -87,28 +87,31 @@ module SurgeAPI
       #
       # Browse purchasable phone numbers from Surge inventory before buying.
       #
+      # Use country=AU to browse Australian mobile numbers with an approved Australia
+      # registration.
+      #
       # Pagination cursors are always null for now.
       #
-      # @overload list_available_numbers(account_id, type:, after: nil, area_code: nil, before: nil, country: nil, request_options: {})
+      # @overload list_available_numbers(account_id, after: nil, area_code: nil, before: nil, country: nil, type: nil, request_options: {})
       #
       # @param account_id [String] The account ID to list available phone numbers for.
       #
-      # @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type] Whether to search for local or toll-free numbers.
-      #
       # @param after [String] Cursor for forward pagination. Use the next_cursor from a previous response.
       #
-      # @param area_code [String] Filter by 3-digit area code.
+      # @param area_code [String] Filter by 3-digit area code for US and Canadian numbers.
       #
       # @param before [String] Cursor for backward pagination. Use the previous_cursor from a previous response
       #
       # @param country [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Country] ISO country code to search in.
+      #
+      # @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type] Number type to search for. For US and Canada, specify local or toll_free, or sup
       #
       # @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [SurgeAPI::Internal::Cursor<SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse>]
       #
       # @see SurgeAPI::Models::PhoneNumberListAvailableNumbersParams
-      def list_available_numbers(account_id, params)
+      def list_available_numbers(account_id, params = {})
         parsed, options = SurgeAPI::PhoneNumberListAvailableNumbersParams.dump_request(params)
         query = SurgeAPI::Internal::Util.encode_query_params(parsed)
         @client.request(
@@ -129,11 +132,13 @@ module SurgeAPI
       #
       # When `phone_number` is provided, all other search parameters are ignored.
       #
-      # @overload purchase(account_id, area_code: nil, latitude: nil, longitude: nil, metadata: nil, name: nil, phone_number: nil, type: nil, request_options: {})
+      # @overload purchase(account_id, area_code: nil, country: nil, latitude: nil, longitude: nil, metadata: nil, name: nil, phone_number: nil, type: nil, request_options: {})
       #
       # @param account_id [String] The account for which the phone number should be created.
       #
       # @param area_code [String] The desired area code for this phone number. If provided without type, the type
+      #
+      # @param country [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Country] ISO country code for inventory. AU requires an approved Australia registration a
       #
       # @param latitude [Float] Latitude to search for nearby phone numbers. Must be used with longitude. If pro
       #
@@ -145,7 +150,7 @@ module SurgeAPI
       #
       # @param phone_number [String] The exact phone number to purchase in E.164 format. When provided, all other sea
       #
-      # @param type [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Type] Whether the phone number is local or toll-free. Can be omitted if area_code or l
+      # @param type [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Type] Number type to search for. Defaults to mobile for AU. For US and Canada, the typ
       #
       # @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}, nil]
       #

@@ -63,7 +63,8 @@ module SurgeAPI
         }
 
         type status =
-          :busy
+          :blocked
+          | :busy
           | :canceled
           | :completed
           | :failed
@@ -76,6 +77,7 @@ module SurgeAPI
         module Status
           extend SurgeAPI::Internal::Type::Enum
 
+          BLOCKED: :blocked
           BUSY: :busy
           CANCELED: :canceled
           COMPLETED: :completed
