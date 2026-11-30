@@ -80,13 +80,14 @@ module SurgeAPI
         required :name, String, nil?: true
 
         # @!attribute number
-        #   The phone number in E.164 format
+        #   The sender address: an E.164 phone number, a short code, or an alphanumeric
+        #   sender ID.
         #
         #   @return [String]
         required :number, String
 
         # @!attribute type
-        #   Whether the phone number is local, toll-free, or short code
+        #   Whether the phone number is alphanumeric, local, short code, or toll-free
         #
         #   @return [Symbol, SurgeAPI::Models::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type]
         required :type, enum: -> { SurgeAPI::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type }
@@ -108,9 +109,9 @@ module SurgeAPI
         #
         #   @param name [String, nil] A human-readable name for the phone number
         #
-        #   @param number [String] The phone number in E.164 format
+        #   @param number [String] The sender address: an E.164 phone number, a short code, or an alphanumeric send
         #
-        #   @param type [Symbol, SurgeAPI::Models::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type] Whether the phone number is local, toll-free, or short code
+        #   @param type [Symbol, SurgeAPI::Models::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type] Whether the phone number is alphanumeric, local, short code, or toll-free
 
         # @see SurgeAPI::Models::PhoneNumberAttachedToCampaignWebhookEvent::Data#campaign
         class Campaign < SurgeAPI::Internal::Type::BaseModel
@@ -150,12 +151,13 @@ module SurgeAPI
           end
         end
 
-        # Whether the phone number is local, toll-free, or short code
+        # Whether the phone number is alphanumeric, local, short code, or toll-free
         #
         # @see SurgeAPI::Models::PhoneNumberAttachedToCampaignWebhookEvent::Data#type
         module Type
           extend SurgeAPI::Internal::Type::Enum
 
+          ALPHANUMERIC = :alphanumeric
           LOCAL = :local
           SHORT_CODE = :short_code
           TOLL_FREE = :toll_free

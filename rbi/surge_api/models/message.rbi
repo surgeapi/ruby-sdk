@@ -284,11 +284,12 @@ module SurgeAPI
           sig { returns(T.nilable(String)) }
           attr_accessor :name
 
-          # The canonical format of the phone number.
+          # The sender address: an E.164 phone number, a short code, or an alphanumeric
+          # sender ID.
           sig { returns(String) }
           attr_accessor :number
 
-          # Whether the phone number is local, toll-free, or short code
+          # Whether the phone number is alphanumeric, demo, local, short code, or toll-free
           sig do
             returns(
               SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
@@ -313,9 +314,10 @@ module SurgeAPI
             metadata:,
             # A human-readable name for the phone number
             name:,
-            # The canonical format of the phone number.
+            # The sender address: an E.164 phone number, a short code, or an alphanumeric
+            # sender ID.
             number:,
-            # Whether the phone number is local, toll-free, or short code
+            # Whether the phone number is alphanumeric, demo, local, short code, or toll-free
             type:
           )
           end
@@ -335,7 +337,7 @@ module SurgeAPI
           def to_hash
           end
 
-          # Whether the phone number is local, toll-free, or short code
+          # Whether the phone number is alphanumeric, demo, local, short code, or toll-free
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
@@ -348,14 +350,19 @@ module SurgeAPI
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+            ALPHANUMERIC =
+              T.let(
+                :alphanumeric,
+                SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
+              )
+            DEMO =
+              T.let(
+                :demo,
+                SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
+              )
             LOCAL =
               T.let(
                 :local,
-                SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
-              )
-            TOLL_FREE =
-              T.let(
-                :toll_free,
                 SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
               )
             SHORT_CODE =
@@ -363,9 +370,9 @@ module SurgeAPI
                 :short_code,
                 SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
               )
-            DEMO =
+            TOLL_FREE =
               T.let(
-                :demo,
+                :toll_free,
                 SurgeAPI::Message::Conversation::PhoneNumber::Type::TaggedSymbol
               )
 

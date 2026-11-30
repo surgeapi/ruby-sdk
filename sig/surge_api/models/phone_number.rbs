@@ -8,7 +8,8 @@ module SurgeAPI
         metadata: ::Hash[Symbol, String],
         name: String?,
         number: String,
-        type: SurgeAPI::Models::PhoneNumber::type_
+        type: SurgeAPI::Models::PhoneNumber::type_,
+        caller_id_name_id: String?
       }
 
     class PhoneNumber < SurgeAPI::Internal::Type::BaseModel
@@ -26,6 +27,8 @@ module SurgeAPI
 
       attr_accessor type: SurgeAPI::Models::PhoneNumber::type_
 
+      attr_accessor caller_id_name_id: String?
+
       def initialize: (
         id: String,
         campaign: SurgeAPI::PhoneNumber::Campaign?,
@@ -33,7 +36,8 @@ module SurgeAPI
         metadata: ::Hash[Symbol, String],
         name: String?,
         number: String,
-        type: SurgeAPI::Models::PhoneNumber::type_
+        type: SurgeAPI::Models::PhoneNumber::type_,
+        ?caller_id_name_id: String?
       ) -> void
 
       def to_hash: -> {
@@ -43,7 +47,8 @@ module SurgeAPI
         metadata: ::Hash[Symbol, String],
         name: String?,
         number: String,
-        type: SurgeAPI::Models::PhoneNumber::type_
+        type: SurgeAPI::Models::PhoneNumber::type_,
+        caller_id_name_id: String?
       }
 
       type campaign =
@@ -82,11 +87,12 @@ module SurgeAPI
         end
       end
 
-      type type_ = :local | :short_code | :toll_free
+      type type_ = :alphanumeric | :local | :short_code | :toll_free
 
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
+        ALPHANUMERIC: :alphanumeric
         LOCAL: :local
         SHORT_CODE: :short_code
         TOLL_FREE: :toll_free

@@ -8,6 +8,7 @@ module SurgeAPI
 
       def update: (
         String id,
+        ?caller_id_name_id: String?,
         ?campaign_id: String,
         ?metadata: ::Hash[Symbol, String],
         ?name: String,

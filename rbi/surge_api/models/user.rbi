@@ -33,10 +33,7 @@ module SurgeAPI
 
       # URL of a photo to be used as the user's avatar.
       sig { returns(T.nilable(String)) }
-      attr_reader :photo_url
-
-      sig { params(photo_url: String).void }
-      attr_writer :photo_url
+      attr_accessor :photo_url
 
       # A user of the app
       sig do
@@ -45,7 +42,7 @@ module SurgeAPI
           id: String,
           last_name: String,
           metadata: T::Hash[Symbol, String],
-          photo_url: String
+          photo_url: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -69,7 +66,7 @@ module SurgeAPI
             id: String,
             last_name: String,
             metadata: T::Hash[Symbol, String],
-            photo_url: String
+            photo_url: T.nilable(String)
           }
         )
       end

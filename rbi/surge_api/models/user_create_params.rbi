@@ -33,12 +33,10 @@ module SurgeAPI
       sig { params(metadata: T::Hash[Symbol, String]).void }
       attr_writer :metadata
 
-      # URL of a photo to be used as the user's avatar.
+      # HTTPS URL on port 443 with a public host and no credentials. Set to null to
+      # clear the user's avatar.
       sig { returns(T.nilable(String)) }
-      attr_reader :photo_url
-
-      sig { params(photo_url: String).void }
-      attr_writer :photo_url
+      attr_accessor :photo_url
 
       sig do
         params(
@@ -46,7 +44,7 @@ module SurgeAPI
           first_name: String,
           last_name: String,
           metadata: T::Hash[Symbol, String],
-          photo_url: String,
+          photo_url: T.nilable(String),
           request_options: SurgeAPI::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -59,7 +57,8 @@ module SurgeAPI
         last_name: nil,
         # Set of key-value pairs that will be stored with the object.
         metadata: nil,
-        # URL of a photo to be used as the user's avatar.
+        # HTTPS URL on port 443 with a public host and no credentials. Set to null to
+        # clear the user's avatar.
         photo_url: nil,
         request_options: {}
       )
@@ -72,7 +71,7 @@ module SurgeAPI
             first_name: String,
             last_name: String,
             metadata: T::Hash[Symbol, String],
-            photo_url: String,
+            photo_url: T.nilable(String),
             request_options: SurgeAPI::RequestOptions
           }
         )

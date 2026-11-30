@@ -179,18 +179,22 @@ module SurgeAPI
           required :name, String, nil?: true
 
           # @!attribute number
-          #   The canonical format of the phone number.
+          #   The sender address: an E.164 phone number, a short code, or an alphanumeric
+          #   sender ID.
           #
           #   @return [String]
           required :number, String
 
           # @!attribute type
-          #   Whether the phone number is local, toll-free, or short code
+          #   Whether the phone number is alphanumeric, demo, local, short code, or toll-free
           #
           #   @return [Symbol, SurgeAPI::Models::Message::Conversation::PhoneNumber::Type]
           required :type, enum: -> { SurgeAPI::Message::Conversation::PhoneNumber::Type }
 
           # @!method initialize(id:, metadata:, name:, number:, type:)
+          #   Some parameter documentations has been truncated, see
+          #   {SurgeAPI::Models::Message::Conversation::PhoneNumber} for more details.
+          #
           #   This is the phone number tied to the Surge account.
           #
           #   @param id [String] Unique identifier for the phone number
@@ -199,20 +203,21 @@ module SurgeAPI
           #
           #   @param name [String, nil] A human-readable name for the phone number
           #
-          #   @param number [String] The canonical format of the phone number.
+          #   @param number [String] The sender address: an E.164 phone number, a short code, or an alphanumeric send
           #
-          #   @param type [Symbol, SurgeAPI::Models::Message::Conversation::PhoneNumber::Type] Whether the phone number is local, toll-free, or short code
+          #   @param type [Symbol, SurgeAPI::Models::Message::Conversation::PhoneNumber::Type] Whether the phone number is alphanumeric, demo, local, short code, or toll-free
 
-          # Whether the phone number is local, toll-free, or short code
+          # Whether the phone number is alphanumeric, demo, local, short code, or toll-free
           #
           # @see SurgeAPI::Models::Message::Conversation::PhoneNumber#type
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
-            LOCAL = :local
-            TOLL_FREE = :toll_free
-            SHORT_CODE = :short_code
+            ALPHANUMERIC = :alphanumeric
             DEMO = :demo
+            LOCAL = :local
+            SHORT_CODE = :short_code
+            TOLL_FREE = :toll_free
 
             # @!method self.values
             #   @return [Array<Symbol>]

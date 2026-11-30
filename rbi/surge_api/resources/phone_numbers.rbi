@@ -21,6 +21,7 @@ module SurgeAPI
       sig do
         params(
           id: String,
+          caller_id_name_id: T.nilable(String),
           campaign_id: String,
           metadata: T::Hash[Symbol, String],
           name: String,
@@ -30,6 +31,10 @@ module SurgeAPI
       def update(
         # The ID of the phone number to update.
         id,
+        # The outbound caller ID name registration ID (`cin_...`) from the same account.
+        # Use null to clear the assignment. Assignment requires an eligible local number
+        # that is active, fully provisioned, and unreleased.
+        caller_id_name_id: nil,
         # Campaign ID to attach this number to (`cpn_...`).
         campaign_id: nil,
         # Set of key-value pairs that will be stored with the object.

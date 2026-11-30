@@ -36,13 +36,19 @@ module SurgeAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :name
 
-      # The phone number in E.164 format
+      # The sender address: an E.164 phone number, a short code, or an alphanumeric
+      # sender ID.
       sig { returns(String) }
       attr_accessor :number
 
-      # Whether the phone number is local, toll-free, or short code
+      # Whether the phone number is alphanumeric, local, short code, or toll-free
       sig { returns(SurgeAPI::PhoneNumber::Type::TaggedSymbol) }
       attr_accessor :type
+
+      # In phone number API responses, the outbound caller ID name registration ID
+      # (`cin_...`), or null if unassigned.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :caller_id_name_id
 
       # A phone number that can be used to send and receive messages and calls
       sig do
@@ -53,7 +59,8 @@ module SurgeAPI
           metadata: T::Hash[Symbol, String],
           name: T.nilable(String),
           number: String,
-          type: SurgeAPI::PhoneNumber::Type::OrSymbol
+          type: SurgeAPI::PhoneNumber::Type::OrSymbol,
+          caller_id_name_id: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -68,10 +75,14 @@ module SurgeAPI
         metadata:,
         # A human-readable name for the phone number
         name:,
-        # The phone number in E.164 format
+        # The sender address: an E.164 phone number, a short code, or an alphanumeric
+        # sender ID.
         number:,
-        # Whether the phone number is local, toll-free, or short code
-        type:
+        # Whether the phone number is alphanumeric, local, short code, or toll-free
+        type:,
+        # In phone number API responses, the outbound caller ID name registration ID
+        # (`cin_...`), or null if unassigned.
+        caller_id_name_id: nil
       )
       end
 
@@ -84,7 +95,8 @@ module SurgeAPI
             metadata: T::Hash[Symbol, String],
             name: T.nilable(String),
             number: String,
-            type: SurgeAPI::PhoneNumber::Type::TaggedSymbol
+            type: SurgeAPI::PhoneNumber::Type::TaggedSymbol,
+            caller_id_name_id: T.nilable(String)
           }
         )
       end
@@ -180,7 +192,7 @@ module SurgeAPI
         end
       end
 
-      # Whether the phone number is local, toll-free, or short code
+      # Whether the phone number is alphanumeric, local, short code, or toll-free
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
@@ -188,6 +200,8 @@ module SurgeAPI
           T.type_alias { T.all(Symbol, SurgeAPI::PhoneNumber::Type) }
         OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+        ALPHANUMERIC =
+          T.let(:alphanumeric, SurgeAPI::PhoneNumber::Type::TaggedSymbol)
         LOCAL = T.let(:local, SurgeAPI::PhoneNumber::Type::TaggedSymbol)
         SHORT_CODE =
           T.let(:short_code, SurgeAPI::PhoneNumber::Type::TaggedSymbol)

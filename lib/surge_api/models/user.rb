@@ -32,7 +32,7 @@ module SurgeAPI
       #   URL of a photo to be used as the user's avatar.
       #
       #   @return [String, nil]
-      optional :photo_url, String
+      optional :photo_url, String, nil?: true
 
       # @!method initialize(first_name:, id: nil, last_name: nil, metadata: nil, photo_url: nil)
       #   A user of the app
@@ -45,7 +45,7 @@ module SurgeAPI
       #
       #   @param metadata [Hash{Symbol=>String}] Set of key-value pairs that will be stored with the object.
       #
-      #   @param photo_url [String] URL of a photo to be used as the user's avatar.
+      #   @param photo_url [String, nil] URL of a photo to be used as the user's avatar.
     end
   end
 end

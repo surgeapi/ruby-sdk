@@ -6,7 +6,7 @@ module SurgeAPI
         first_name: String,
         last_name: String,
         metadata: ::Hash[Symbol, String],
-        photo_url: String
+        photo_url: String?
       }
       & SurgeAPI::Internal::Type::request_parameters
 
@@ -26,16 +26,14 @@ module SurgeAPI
 
       def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
-      attr_reader photo_url: String?
-
-      def photo_url=: (String) -> String
+      attr_accessor photo_url: String?
 
       def initialize: (
         account_id: String,
         first_name: String,
         ?last_name: String,
         ?metadata: ::Hash[Symbol, String],
-        ?photo_url: String,
+        ?photo_url: String?,
         ?request_options: SurgeAPI::request_opts
       ) -> void
 
@@ -44,7 +42,7 @@ module SurgeAPI
         first_name: String,
         last_name: String,
         metadata: ::Hash[Symbol, String],
-        photo_url: String,
+        photo_url: String?,
         request_options: SurgeAPI::RequestOptions
       }
     end

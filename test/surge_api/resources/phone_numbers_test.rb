@@ -20,7 +20,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -42,7 +43,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -71,7 +73,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -118,7 +121,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -140,7 +144,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end

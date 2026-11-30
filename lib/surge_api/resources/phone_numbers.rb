@@ -23,11 +23,16 @@ module SurgeAPI
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {SurgeAPI::Models::PhoneNumberUpdateParams} for more details.
+      #
       # Updates a phone number's details.
       #
-      # @overload update(id, campaign_id: nil, metadata: nil, name: nil, request_options: {})
+      # @overload update(id, caller_id_name_id: nil, campaign_id: nil, metadata: nil, name: nil, request_options: {})
       #
       # @param id [String] The ID of the phone number to update.
+      #
+      # @param caller_id_name_id [String, nil] The outbound caller ID name registration ID (`cin_...`) from the same account. U
       #
       # @param campaign_id [String] Campaign ID to attach this number to (`cpn_...`).
       #

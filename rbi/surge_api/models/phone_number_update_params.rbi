@@ -15,6 +15,12 @@ module SurgeAPI
       sig { returns(String) }
       attr_accessor :id
 
+      # The outbound caller ID name registration ID (`cin_...`) from the same account.
+      # Use null to clear the assignment. Assignment requires an eligible local number
+      # that is active, fully provisioned, and unreleased.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :caller_id_name_id
+
       # Campaign ID to attach this number to (`cpn_...`).
       sig { returns(T.nilable(String)) }
       attr_reader :campaign_id
@@ -39,6 +45,7 @@ module SurgeAPI
       sig do
         params(
           id: String,
+          caller_id_name_id: T.nilable(String),
           campaign_id: String,
           metadata: T::Hash[Symbol, String],
           name: String,
@@ -48,6 +55,10 @@ module SurgeAPI
       def self.new(
         # The ID of the phone number to update.
         id:,
+        # The outbound caller ID name registration ID (`cin_...`) from the same account.
+        # Use null to clear the assignment. Assignment requires an eligible local number
+        # that is active, fully provisioned, and unreleased.
+        caller_id_name_id: nil,
         # Campaign ID to attach this number to (`cpn_...`).
         campaign_id: nil,
         # Set of key-value pairs that will be stored with the object.
@@ -62,6 +73,7 @@ module SurgeAPI
         override.returns(
           {
             id: String,
+            caller_id_name_id: T.nilable(String),
             campaign_id: String,
             metadata: T::Hash[Symbol, String],
             name: String,

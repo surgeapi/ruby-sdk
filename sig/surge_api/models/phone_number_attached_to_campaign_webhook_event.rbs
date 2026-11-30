@@ -113,11 +113,12 @@ module SurgeAPI
           end
         end
 
-        type type_ = :local | :short_code | :toll_free
+        type type_ = :alphanumeric | :local | :short_code | :toll_free
 
         module Type
           extend SurgeAPI::Internal::Type::Enum
 
+          ALPHANUMERIC: :alphanumeric
           LOCAL: :local
           SHORT_CODE: :short_code
           TOLL_FREE: :toll_free

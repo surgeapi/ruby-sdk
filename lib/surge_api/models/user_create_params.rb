@@ -32,12 +32,16 @@ module SurgeAPI
       optional :metadata, SurgeAPI::Internal::Type::HashOf[String]
 
       # @!attribute photo_url
-      #   URL of a photo to be used as the user's avatar.
+      #   HTTPS URL on port 443 with a public host and no credentials. Set to null to
+      #   clear the user's avatar.
       #
       #   @return [String, nil]
-      optional :photo_url, String
+      optional :photo_url, String, nil?: true
 
       # @!method initialize(account_id:, first_name:, last_name: nil, metadata: nil, photo_url: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {SurgeAPI::Models::UserCreateParams} for more details.
+      #
       #   @param account_id [String] The account for which the user should be created.
       #
       #   @param first_name [String] The user's first name.
@@ -46,7 +50,7 @@ module SurgeAPI
       #
       #   @param metadata [Hash{Symbol=>String}] Set of key-value pairs that will be stored with the object.
       #
-      #   @param photo_url [String] URL of a photo to be used as the user's avatar.
+      #   @param photo_url [String, nil] HTTPS URL on port 443 with a public host and no credentials. Set to null to clea
       #
       #   @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}]
     end
