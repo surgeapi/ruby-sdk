@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.27.0](https://github.com/surgeapi/ruby-sdk/compare/v0.26.0...v0.27.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** add blocked contacts and rename consent-flow types ([#32](https://github.com/surgeapi/ruby-sdk/issues/32))
+
+### Features
+
+* **api:** add blocked contacts and rename consent-flow types ([#32](https://github.com/surgeapi/ruby-sdk/issues/32)) ([b99d6fe](https://github.com/surgeapi/ruby-sdk/commit/b99d6fe6a2099a14e30e279c785198334f1fdccf))
+
+
+### Bug Fixes
+
+* **ci:** pin Ruby SDK runner to Ubuntu 24.04 ([d4adf6a](https://github.com/surgeapi/ruby-sdk/commit/d4adf6a856ec9e2ecf39b13fd12e0063a9fc8795))
+* **ci:** pin Ruby SDK runner to Ubuntu 24.04 ([#5](https://github.com/surgeapi/ruby-sdk/issues/5)) ([dc4da1c](https://github.com/surgeapi/ruby-sdk/commit/dc4da1ccedeadba26a35363c997f3b0c972ebdb4))
+
 ## [0.26.0](https://github.com/surgeapi/ruby-sdk/compare/v0.25.0...v0.26.0) (2026-11-03)
 
 
