@@ -14,8 +14,7 @@
 
 ### Bug Fixes
 
-* **ci:** pin Ruby SDK runner to Ubuntu 24.04 ([d4adf6a](https://github.com/surgeapi/ruby-sdk/commit/d4adf6a856ec9e2ecf39b13fd12e0063a9fc8795))
-* **ci:** pin Ruby SDK runner to Ubuntu 24.04 ([#5](https://github.com/surgeapi/ruby-sdk/issues/5)) ([dc4da1c](https://github.com/surgeapi/ruby-sdk/commit/dc4da1ccedeadba26a35363c997f3b0c972ebdb4))
+* **ci:** Pin the Ruby CI runner to Ubuntu 24.04. ([#32](https://github.com/surgeapi/ruby-sdk/pull/32))
 
 ## [0.26.0](https://github.com/surgeapi/ruby-sdk/compare/v0.25.0...v0.26.0) (2026-11-03)
 
