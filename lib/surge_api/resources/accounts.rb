@@ -170,6 +170,39 @@ module SurgeAPI
         )
       end
 
+      # Returns priced usage for an account between `start_time` (inclusive) and
+      # `end_time` (exclusive).
+      #
+      # Both times must be whole UTC minutes and must fall within the last year. The
+      # window may span at most 90 days. Prices use the project's current plan rates.
+      # Phone number, campaign, and recording storage charges are included when their
+      # billing time falls in the window.
+      #
+      # @overload retrieve_usage(account_id, end_time:, start_time:, request_options: {})
+      #
+      # @param account_id [String] ID of the account.
+      #
+      # @param end_time [Time] Exclusive end of the window. Must be a whole UTC minute.
+      #
+      # @param start_time [Time] Inclusive start of the window. Must be a whole UTC minute.
+      #
+      # @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [SurgeAPI::Models::AccountUsage]
+      #
+      # @see SurgeAPI::Models::AccountRetrieveUsageParams
+      def retrieve_usage(account_id, params)
+        parsed, options = SurgeAPI::AccountRetrieveUsageParams.dump_request(params)
+        query = SurgeAPI::Internal::Util.encode_query_params(parsed)
+        @client.request(
+          method: :get,
+          path: ["accounts/%1$s/usage", account_id],
+          query: query,
+          model: SurgeAPI::AccountUsage,
+          options: options
+        )
+      end
+
       # @api private
       #
       # @param client [SurgeAPI::Client]

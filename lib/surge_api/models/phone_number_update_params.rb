@@ -13,6 +13,14 @@ module SurgeAPI
       #   @return [String]
       required :id, String
 
+      # @!attribute caller_id_name_id
+      #   The outbound caller ID name registration ID (`cin_...`) from the same account.
+      #   Use null to clear the assignment. Assignment requires an eligible local number
+      #   that is active, fully provisioned, and unreleased.
+      #
+      #   @return [String, nil]
+      optional :caller_id_name_id, String, nil?: true
+
       # @!attribute campaign_id
       #   Campaign ID to attach this number to (`cpn_...`).
       #
@@ -31,8 +39,13 @@ module SurgeAPI
       #   @return [String, nil]
       optional :name, String
 
-      # @!method initialize(id:, campaign_id: nil, metadata: nil, name: nil, request_options: {})
+      # @!method initialize(id:, caller_id_name_id: nil, campaign_id: nil, metadata: nil, name: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {SurgeAPI::Models::PhoneNumberUpdateParams} for more details.
+      #
       #   @param id [String] The ID of the phone number to update.
+      #
+      #   @param caller_id_name_id [String, nil] The outbound caller ID name registration ID (`cin_...`) from the same account. U
       #
       #   @param campaign_id [String] Campaign ID to attach this number to (`cpn_...`).
       #

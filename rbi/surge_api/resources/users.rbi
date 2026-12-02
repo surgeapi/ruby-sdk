@@ -10,7 +10,7 @@ module SurgeAPI
           first_name: String,
           last_name: String,
           metadata: T::Hash[Symbol, String],
-          photo_url: String,
+          photo_url: T.nilable(String),
           request_options: SurgeAPI::RequestOptions::OrHash
         ).returns(SurgeAPI::User)
       end
@@ -23,7 +23,8 @@ module SurgeAPI
         last_name: nil,
         # Set of key-value pairs that will be stored with the object.
         metadata: nil,
-        # URL of a photo to be used as the user's avatar.
+        # HTTPS URL on port 443 with a public host and no credentials. Set to null to
+        # clear the user's avatar.
         photo_url: nil,
         request_options: {}
       )
@@ -44,13 +45,17 @@ module SurgeAPI
       end
 
       # Updates an existing User object.
+      #
+      # This endpoint validates every submitted `photo_url`, including a URL already
+      # stored on the user. Omit `photo_url` to keep the current avatar when you update
+      # other fields. Send `null` to clear it.
       sig do
         params(
           id: String,
           first_name: String,
           last_name: String,
           metadata: T::Hash[Symbol, String],
-          photo_url: String,
+          photo_url: T.nilable(String),
           request_options: SurgeAPI::RequestOptions::OrHash
         ).returns(SurgeAPI::User)
       end
@@ -63,7 +68,8 @@ module SurgeAPI
         last_name: nil,
         # Set of key-value pairs that will be stored with the object.
         metadata: nil,
-        # URL of a photo to be used as the user's avatar.
+        # HTTPS URL on port 443 with a public host and no credentials. Set to null to
+        # clear the user's avatar.
         photo_url: nil,
         request_options: {}
       )

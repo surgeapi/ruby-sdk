@@ -3,11 +3,11 @@ module SurgeAPI
     type phone_number_list_available_numbers_params =
       {
         account_id: String,
-        type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_,
         after: String,
         area_code: String,
         before: String,
-        country: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country
+        country: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country,
+        type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_
       }
       & SurgeAPI::Internal::Type::request_parameters
 
@@ -16,8 +16,6 @@ module SurgeAPI
       include SurgeAPI::Internal::Type::RequestParameters
 
       attr_accessor account_id: String
-
-      attr_accessor type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_
 
       attr_reader after: String?
 
@@ -37,46 +35,54 @@ module SurgeAPI
         SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country
       ) -> SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country
 
+      attr_reader type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_?
+
+      def type=: (
+        SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_
+      ) -> SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_
+
       def initialize: (
         account_id: String,
-        type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_,
         ?after: String,
         ?area_code: String,
         ?before: String,
         ?country: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country,
+        ?type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_,
         ?request_options: SurgeAPI::request_opts
       ) -> void
 
       def to_hash: -> {
         account_id: String,
-        type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_,
         after: String,
         area_code: String,
         before: String,
         country: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country,
+        type: SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_,
         request_options: SurgeAPI::RequestOptions
       }
 
-      type type_ = :local | :toll_free
-
-      module Type
-        extend SurgeAPI::Internal::Type::Enum
-
-        LOCAL: :local
-        TOLL_FREE: :toll_free
-
-        def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_]
-      end
-
-      type country = :US | :CA
+      type country = :US | :CA | :AU
 
       module Country
         extend SurgeAPI::Internal::Type::Enum
 
         US: :US
         CA: :CA
+        AU: :AU
 
         def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::country]
+      end
+
+      type type_ = :local | :toll_free | :mobile
+
+      module Type
+        extend SurgeAPI::Internal::Type::Enum
+
+        LOCAL: :local
+        TOLL_FREE: :toll_free
+        MOBILE: :mobile
+
+        def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::type_]
       end
     end
   end

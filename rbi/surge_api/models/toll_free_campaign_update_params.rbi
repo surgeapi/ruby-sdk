@@ -16,10 +16,10 @@ module SurgeAPI
           T.nilable(
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm
               )
             ]
           )
@@ -32,10 +32,10 @@ module SurgeAPI
           consent_flows:
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::OrHash
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::OrHash
               )
             ]
         ).void
@@ -107,10 +107,10 @@ module SurgeAPI
           consent_flows:
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::OrHash,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::OrHash
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::OrHash,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::OrHash
               )
             ],
           description: String,
@@ -141,10 +141,10 @@ module SurgeAPI
             consent_flows:
               T::Array[
                 T.any(
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm
                 )
               ],
             description: String,
@@ -171,18 +171,18 @@ module SurgeAPI
         Variants =
           T.type_alias do
             T.any(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0,
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1,
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2,
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal,
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm,
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text,
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm
             )
           end
 
-        class UnionMember0 < SurgeAPI::Internal::Type::BaseModel
+        class Verbal < SurgeAPI::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal,
                 SurgeAPI::Internal::AnyHash
               )
             end
@@ -192,7 +192,7 @@ module SurgeAPI
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type::OrSymbol
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type::OrSymbol
             )
           end
           attr_accessor :type
@@ -201,7 +201,7 @@ module SurgeAPI
             params(
               script: String,
               type:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type::OrSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type::OrSymbol
             ).returns(T.attached_class)
           end
           def self.new(script:, type:)
@@ -212,7 +212,7 @@ module SurgeAPI
               {
                 script: String,
                 type:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type::OrSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type::OrSymbol
               }
             )
           end
@@ -226,7 +226,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -234,13 +234,13 @@ module SurgeAPI
             VERBAL =
               T.let(
                 :verbal,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember0::Type::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Verbal::Type::TaggedSymbol
                 ]
               )
             end
@@ -249,25 +249,25 @@ module SurgeAPI
           end
         end
 
-        class UnionMember1 < SurgeAPI::Internal::Type::BaseModel
+        class WebForm < SurgeAPI::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm,
                 SurgeAPI::Internal::AnyHash
               )
             end
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::OrSymbol
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::OrSymbol
             )
           end
           attr_accessor :owner
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type::OrSymbol
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type::OrSymbol
             )
           end
           attr_accessor :type
@@ -281,7 +281,7 @@ module SurgeAPI
           sig do
             returns(
               T.nilable(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot
               )
             )
           end
@@ -290,7 +290,7 @@ module SurgeAPI
           sig do
             params(
               screenshot:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::OrHash
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::OrHash
             ).void
           end
           attr_writer :screenshot
@@ -298,12 +298,12 @@ module SurgeAPI
           sig do
             params(
               owner:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::OrSymbol,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::OrSymbol,
               type:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type::OrSymbol,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type::OrSymbol,
               form_url: String,
               screenshot:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::OrHash
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::OrHash
             ).returns(T.attached_class)
           end
           def self.new(owner:, type:, form_url: nil, screenshot: nil)
@@ -313,12 +313,12 @@ module SurgeAPI
             override.returns(
               {
                 owner:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::OrSymbol,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::OrSymbol,
                 type:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type::OrSymbol,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type::OrSymbol,
                 form_url: String,
                 screenshot:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot
               }
             )
           end
@@ -332,7 +332,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -340,18 +340,18 @@ module SurgeAPI
             BRAND =
               T.let(
                 :brand,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::TaggedSymbol
               )
             PLATFORM =
               T.let(
                 :platform,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Owner::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Owner::TaggedSymbol
                 ]
               )
             end
@@ -366,7 +366,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -374,13 +374,13 @@ module SurgeAPI
             WEB_FORM =
               T.let(
                 :web_form,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Type::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Type::TaggedSymbol
                 ]
               )
             end
@@ -392,14 +392,14 @@ module SurgeAPI
             OrHash =
               T.type_alias do
                 T.any(
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot,
                   SurgeAPI::Internal::AnyHash
                 )
               end
 
             sig do
               returns(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::OrSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::OrSymbol
               )
             end
             attr_accessor :reason
@@ -416,7 +416,7 @@ module SurgeAPI
             sig do
               params(
                 reason:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::OrSymbol,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::OrSymbol,
                 urls: T::Array[String],
                 reason_other: String
               ).returns(T.attached_class)
@@ -428,7 +428,7 @@ module SurgeAPI
               override.returns(
                 {
                   reason:
-                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::OrSymbol,
+                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::OrSymbol,
                   urls: T::Array[String],
                   reason_other: String
                 }
@@ -444,7 +444,7 @@ module SurgeAPI
                 T.type_alias do
                   T.all(
                     Symbol,
-                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason
+                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -452,23 +452,23 @@ module SurgeAPI
               BEHIND_LOGIN =
                 T.let(
                   :behind_login,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::TaggedSymbol
                 )
               UNDER_CONSTRUCTION =
                 T.let(
                   :under_construction,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::TaggedSymbol
                 )
               OTHER =
                 T.let(
                   :other,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember1::Screenshot::Reason::TaggedSymbol
+                    SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::WebForm::Screenshot::Reason::TaggedSymbol
                   ]
                 )
               end
@@ -478,11 +478,11 @@ module SurgeAPI
           end
         end
 
-        class UnionMember2 < SurgeAPI::Internal::Type::BaseModel
+        class Text < SurgeAPI::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text,
                 SurgeAPI::Internal::AnyHash
               )
             end
@@ -492,7 +492,7 @@ module SurgeAPI
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type::OrSymbol
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type::OrSymbol
             )
           end
           attr_accessor :type
@@ -507,7 +507,7 @@ module SurgeAPI
             params(
               file_urls: T::Array[String],
               type:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type::OrSymbol,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type::OrSymbol,
               keywords: T::Array[String]
             ).returns(T.attached_class)
           end
@@ -519,7 +519,7 @@ module SurgeAPI
               {
                 file_urls: T::Array[String],
                 type:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type::OrSymbol,
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type::OrSymbol,
                 keywords: T::Array[String]
               }
             )
@@ -534,7 +534,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -542,13 +542,13 @@ module SurgeAPI
             TEXT =
               T.let(
                 :text,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember2::Type::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::Text::Type::TaggedSymbol
                 ]
               )
             end
@@ -557,11 +557,11 @@ module SurgeAPI
           end
         end
 
-        class UnionMember3 < SurgeAPI::Internal::Type::BaseModel
+        class PaperForm < SurgeAPI::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3,
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm,
                 SurgeAPI::Internal::AnyHash
               )
             end
@@ -571,7 +571,7 @@ module SurgeAPI
 
           sig do
             returns(
-              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type::OrSymbol
+              SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type::OrSymbol
             )
           end
           attr_accessor :type
@@ -580,7 +580,7 @@ module SurgeAPI
             params(
               file_urls: T::Array[String],
               type:
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type::OrSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type::OrSymbol
             ).returns(T.attached_class)
           end
           def self.new(file_urls:, type:)
@@ -591,7 +591,7 @@ module SurgeAPI
               {
                 file_urls: T::Array[String],
                 type:
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type::OrSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type::OrSymbol
               }
             )
           end
@@ -605,7 +605,7 @@ module SurgeAPI
               T.type_alias do
                 T.all(
                   Symbol,
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -613,13 +613,13 @@ module SurgeAPI
             PAPER_FORM =
               T.let(
                 :paper_form,
-                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type::TaggedSymbol
+                SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::UnionMember3::Type::TaggedSymbol
+                  SurgeAPI::TollFreeCampaignUpdateParams::ConsentFlow::PaperForm::Type::TaggedSymbol
                 ]
               )
             end

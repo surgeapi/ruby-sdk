@@ -117,11 +117,12 @@ module SurgeAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :name
 
-        # The phone number in E.164 format
+        # The sender address: an E.164 phone number, a short code, or an alphanumeric
+        # sender ID.
         sig { returns(String) }
         attr_accessor :number
 
-        # Whether the phone number is local, toll-free, or short code
+        # Whether the phone number is alphanumeric, local, short code, or toll-free
         sig do
           returns(
             SurgeAPI::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type::TaggedSymbol
@@ -157,9 +158,10 @@ module SurgeAPI
           metadata:,
           # A human-readable name for the phone number
           name:,
-          # The phone number in E.164 format
+          # The sender address: an E.164 phone number, a short code, or an alphanumeric
+          # sender ID.
           number:,
-          # Whether the phone number is local, toll-free, or short code
+          # Whether the phone number is alphanumeric, local, short code, or toll-free
           type:
         )
         end
@@ -279,7 +281,7 @@ module SurgeAPI
           end
         end
 
-        # Whether the phone number is local, toll-free, or short code
+        # Whether the phone number is alphanumeric, local, short code, or toll-free
         module Type
           extend SurgeAPI::Internal::Type::Enum
 
@@ -292,6 +294,11 @@ module SurgeAPI
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+          ALPHANUMERIC =
+            T.let(
+              :alphanumeric,
+              SurgeAPI::PhoneNumberAttachedToCampaignWebhookEvent::Data::Type::TaggedSymbol
+            )
           LOCAL =
             T.let(
               :local,

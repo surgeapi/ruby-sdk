@@ -6,7 +6,7 @@ module SurgeAPI
         id: String,
         last_name: String,
         metadata: ::Hash[Symbol, String],
-        photo_url: String
+        photo_url: String?
       }
 
     class User < SurgeAPI::Internal::Type::BaseModel
@@ -24,16 +24,14 @@ module SurgeAPI
 
       def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
-      attr_reader photo_url: String?
-
-      def photo_url=: (String) -> String
+      attr_accessor photo_url: String?
 
       def initialize: (
         first_name: String,
         ?id: String,
         ?last_name: String,
         ?metadata: ::Hash[Symbol, String],
-        ?photo_url: String
+        ?photo_url: String?
       ) -> void
 
       def to_hash: -> {
@@ -41,7 +39,7 @@ module SurgeAPI
         id: String,
         last_name: String,
         metadata: ::Hash[Symbol, String],
-        photo_url: String
+        photo_url: String?
       }
     end
   end

@@ -5,7 +5,7 @@ module SurgeAPI
     class TollFreeCampaignParams < SurgeAPI::Internal::Type::BaseModel
       # @!attribute consent_flows
       #
-      #   @return [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3>]
+      #   @return [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm>]
       required :consent_flows,
                -> { SurgeAPI::Internal::Type::ArrayOf[union: SurgeAPI::TollFreeCampaignParams::ConsentFlow] }
 
@@ -51,7 +51,7 @@ module SurgeAPI
       # @!method initialize(consent_flows:, description:, message_samples:, phone_number_id:, privacy_policy_url:, terms_and_conditions_url:, use_cases:, includes: nil)
       #   Parameters for creating a toll-free campaign through Surge
       #
-      #   @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3>]
+      #   @param consent_flows [Array<SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm>]
       #
       #   @param description [String] An explanation of how the toll-free number will be used.
       #
@@ -70,15 +70,15 @@ module SurgeAPI
       module ConsentFlow
         extend SurgeAPI::Internal::Type::Union
 
-        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember0 }
+        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::Verbal }
 
-        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1 }
+        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm }
 
-        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember2 }
+        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::Text }
 
-        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember3 }
+        variant -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::PaperForm }
 
-        class UnionMember0 < SurgeAPI::Internal::Type::BaseModel
+        class Verbal < SurgeAPI::Internal::Type::BaseModel
           # @!attribute script
           #
           #   @return [String]
@@ -86,14 +86,14 @@ module SurgeAPI
 
           # @!attribute type
           #
-          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::Type]
-          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember0::Type }
+          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::Type]
+          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::Verbal::Type }
 
           # @!method initialize(script:, type:)
           #   @param script [String]
-          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0::Type]
+          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal::Type]
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0#type
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal#type
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
@@ -104,16 +104,16 @@ module SurgeAPI
           end
         end
 
-        class UnionMember1 < SurgeAPI::Internal::Type::BaseModel
+        class WebForm < SurgeAPI::Internal::Type::BaseModel
           # @!attribute owner
           #
-          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Owner]
-          required :owner, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Owner }
+          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Owner]
+          required :owner, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Owner }
 
           # @!attribute type
           #
-          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Type]
-          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Type }
+          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Type]
+          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Type }
 
           # @!attribute form_url
           #
@@ -122,16 +122,16 @@ module SurgeAPI
 
           # @!attribute screenshot
           #
-          #   @return [SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot, nil]
-          optional :screenshot, -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot }
+          #   @return [SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot, nil]
+          optional :screenshot, -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot }
 
           # @!method initialize(owner:, type:, form_url: nil, screenshot: nil)
-          #   @param owner [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Owner]
-          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Type]
+          #   @param owner [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Owner]
+          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Type]
           #   @param form_url [String]
-          #   @param screenshot [SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot]
+          #   @param screenshot [SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot]
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1#owner
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm#owner
           module Owner
             extend SurgeAPI::Internal::Type::Enum
 
@@ -142,7 +142,7 @@ module SurgeAPI
             #   @return [Array<Symbol>]
           end
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1#type
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm#type
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
@@ -152,13 +152,12 @@ module SurgeAPI
             #   @return [Array<Symbol>]
           end
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1#screenshot
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm#screenshot
           class Screenshot < SurgeAPI::Internal::Type::BaseModel
             # @!attribute reason
             #
-            #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::Reason]
-            required :reason,
-                     enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::Reason }
+            #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::Reason]
+            required :reason, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::Reason }
 
             # @!attribute urls
             #
@@ -171,11 +170,11 @@ module SurgeAPI
             optional :reason_other, String
 
             # @!method initialize(reason:, urls:, reason_other: nil)
-            #   @param reason [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot::Reason]
+            #   @param reason [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot::Reason]
             #   @param urls [Array<String>]
             #   @param reason_other [String]
 
-            # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1::Screenshot#reason
+            # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm::Screenshot#reason
             module Reason
               extend SurgeAPI::Internal::Type::Enum
 
@@ -189,7 +188,7 @@ module SurgeAPI
           end
         end
 
-        class UnionMember2 < SurgeAPI::Internal::Type::BaseModel
+        class Text < SurgeAPI::Internal::Type::BaseModel
           # @!attribute file_urls
           #
           #   @return [Array<String>]
@@ -197,8 +196,8 @@ module SurgeAPI
 
           # @!attribute type
           #
-          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::Type]
-          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember2::Type }
+          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::Type]
+          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::Text::Type }
 
           # @!attribute keywords
           #
@@ -207,10 +206,10 @@ module SurgeAPI
 
           # @!method initialize(file_urls:, type:, keywords: nil)
           #   @param file_urls [Array<String>]
-          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2::Type]
+          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text::Type]
           #   @param keywords [Array<String>]
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2#type
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text#type
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
@@ -221,7 +220,7 @@ module SurgeAPI
           end
         end
 
-        class UnionMember3 < SurgeAPI::Internal::Type::BaseModel
+        class PaperForm < SurgeAPI::Internal::Type::BaseModel
           # @!attribute file_urls
           #
           #   @return [Array<String>]
@@ -229,14 +228,14 @@ module SurgeAPI
 
           # @!attribute type
           #
-          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::Type]
-          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::UnionMember3::Type }
+          #   @return [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::Type]
+          required :type, enum: -> { SurgeAPI::TollFreeCampaignParams::ConsentFlow::PaperForm::Type }
 
           # @!method initialize(file_urls:, type:)
           #   @param file_urls [Array<String>]
-          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3::Type]
+          #   @param type [Symbol, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm::Type]
 
-          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3#type
+          # @see SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm#type
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
@@ -248,7 +247,7 @@ module SurgeAPI
         end
 
         # @!method self.variants
-        #   @return [Array(SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember0, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember1, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember2, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::UnionMember3)]
+        #   @return [Array(SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Verbal, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::WebForm, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::Text, SurgeAPI::Models::TollFreeCampaignParams::ConsentFlow::PaperForm)]
       end
 
       module UseCase

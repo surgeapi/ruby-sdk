@@ -26,24 +26,26 @@ module SurgeAPI
         type: SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::type_
       }
 
-      type country = :US | :CA
+      type country = :US | :CA | :AU
 
       module Country
         extend SurgeAPI::Internal::Type::Enum
 
         US: :US
         CA: :CA
+        AU: :AU
 
         def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::country]
       end
 
-      type type_ = :local | :toll_free
+      type type_ = :local | :toll_free | :mobile
 
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
         LOCAL: :local
         TOLL_FREE: :toll_free
+        MOBILE: :mobile
 
         def self?.values: -> ::Array[SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::type_]
       end

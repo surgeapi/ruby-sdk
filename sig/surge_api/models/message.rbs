@@ -187,15 +187,16 @@ module SurgeAPI
             type: SurgeAPI::Models::Message::Conversation::PhoneNumber::type_
           }
 
-          type type_ = :local | :toll_free | :short_code | :demo
+          type type_ = :alphanumeric | :demo | :local | :short_code | :toll_free
 
           module Type
             extend SurgeAPI::Internal::Type::Enum
 
-            LOCAL: :local
-            TOLL_FREE: :toll_free
-            SHORT_CODE: :short_code
+            ALPHANUMERIC: :alphanumeric
             DEMO: :demo
+            LOCAL: :local
+            SHORT_CODE: :short_code
+            TOLL_FREE: :toll_free
 
             def self?.values: -> ::Array[SurgeAPI::Models::Message::Conversation::PhoneNumber::type_]
           end

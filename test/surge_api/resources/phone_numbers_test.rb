@@ -20,7 +20,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -42,7 +43,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -71,15 +73,16 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
 
-  def test_list_available_numbers_required_params
+  def test_list_available_numbers
     skip("Mock server tests are disabled")
 
-    response = @surge.phone_numbers.list_available_numbers("acct_01j9a43avnfqzbjfch6pygv1td", type: :local)
+    response = @surge.phone_numbers.list_available_numbers("acct_01j9a43avnfqzbjfch6pygv1td")
 
     assert_pattern do
       response => SurgeAPI::Internal::Cursor
@@ -118,7 +121,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end
@@ -140,7 +144,8 @@ class SurgeAPI::Test::Resources::PhoneNumbersTest < SurgeAPI::Test::ResourceTest
         metadata: ^(SurgeAPI::Internal::Type::HashOf[String]),
         name: String | nil,
         number: String,
-        type: SurgeAPI::PhoneNumber::Type
+        type: SurgeAPI::PhoneNumber::Type,
+        caller_id_name_id: String | nil
       }
     end
   end

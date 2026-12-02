@@ -9,6 +9,7 @@ module SurgeAPI
         T.type_alias do
           T.any(
             SurgeAPI::CallEndedWebhookEvent,
+            SurgeAPI::CallFlowEventCreatedWebhookEvent,
             SurgeAPI::CampaignApprovedWebhookEvent,
             SurgeAPI::CampaignRejectedWebhookEvent,
             SurgeAPI::CampaignSubmittedWebhookEvent,

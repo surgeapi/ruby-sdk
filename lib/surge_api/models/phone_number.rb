@@ -38,18 +38,26 @@ module SurgeAPI
       required :name, String, nil?: true
 
       # @!attribute number
-      #   The phone number in E.164 format
+      #   The sender address: an E.164 phone number, a short code, or an alphanumeric
+      #   sender ID.
       #
       #   @return [String]
       required :number, String
 
       # @!attribute type
-      #   Whether the phone number is local, toll-free, or short code
+      #   Whether the phone number is alphanumeric, local, short code, or toll-free
       #
       #   @return [Symbol, SurgeAPI::Models::PhoneNumber::Type]
       required :type, enum: -> { SurgeAPI::PhoneNumber::Type }
 
-      # @!method initialize(id:, campaign:, campaign_id:, metadata:, name:, number:, type:)
+      # @!attribute caller_id_name_id
+      #   In phone number API responses, the outbound caller ID name registration ID
+      #   (`cin_...`), or null if unassigned.
+      #
+      #   @return [String, nil]
+      optional :caller_id_name_id, String, nil?: true
+
+      # @!method initialize(id:, campaign:, campaign_id:, metadata:, name:, number:, type:, caller_id_name_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {SurgeAPI::Models::PhoneNumber} for more details.
       #
@@ -65,9 +73,11 @@ module SurgeAPI
       #
       #   @param name [String, nil] A human-readable name for the phone number
       #
-      #   @param number [String] The phone number in E.164 format
+      #   @param number [String] The sender address: an E.164 phone number, a short code, or an alphanumeric send
       #
-      #   @param type [Symbol, SurgeAPI::Models::PhoneNumber::Type] Whether the phone number is local, toll-free, or short code
+      #   @param type [Symbol, SurgeAPI::Models::PhoneNumber::Type] Whether the phone number is alphanumeric, local, short code, or toll-free
+      #
+      #   @param caller_id_name_id [String, nil] In phone number API responses, the outbound caller ID name registration ID (`cin
 
       # @see SurgeAPI::Models::PhoneNumber#campaign
       class Campaign < SurgeAPI::Internal::Type::BaseModel
@@ -106,12 +116,13 @@ module SurgeAPI
         end
       end
 
-      # Whether the phone number is local, toll-free, or short code
+      # Whether the phone number is alphanumeric, local, short code, or toll-free
       #
       # @see SurgeAPI::Models::PhoneNumber#type
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
+        ALPHANUMERIC = :alphanumeric
         LOCAL = :local
         SHORT_CODE = :short_code
         TOLL_FREE = :toll_free

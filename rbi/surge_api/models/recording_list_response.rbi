@@ -147,6 +147,11 @@ module SurgeAPI
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+          BLOCKED =
+            T.let(
+              :blocked,
+              SurgeAPI::Models::RecordingListResponse::Call::Status::TaggedSymbol
+            )
           BUSY =
             T.let(
               :busy,

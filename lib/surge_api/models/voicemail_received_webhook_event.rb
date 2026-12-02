@@ -148,6 +148,7 @@ module SurgeAPI
           module Status
             extend SurgeAPI::Internal::Type::Enum
 
+            BLOCKED = :blocked
             BUSY = :busy
             CANCELED = :canceled
             COMPLETED = :completed

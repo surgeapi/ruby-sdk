@@ -1,0 +1,32 @@
+module SurgeAPI
+  module Models
+    type blocked_contact_create_params =
+      { account_id: String, phone_number: String, reason: String? }
+      & SurgeAPI::Internal::Type::request_parameters
+
+    class BlockedContactCreateParams < SurgeAPI::Internal::Type::BaseModel
+      extend SurgeAPI::Internal::Type::RequestParameters::Converter
+      include SurgeAPI::Internal::Type::RequestParameters
+
+      attr_accessor account_id: String
+
+      attr_accessor phone_number: String
+
+      attr_accessor reason: String?
+
+      def initialize: (
+        account_id: String,
+        phone_number: String,
+        ?reason: String?,
+        ?request_options: SurgeAPI::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        account_id: String,
+        phone_number: String,
+        reason: String?,
+        request_options: SurgeAPI::RequestOptions
+      }
+    end
+  end
+end

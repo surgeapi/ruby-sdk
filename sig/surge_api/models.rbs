@@ -11,9 +11,13 @@ module SurgeAPI
 
   class AccountRetrieveStatusParams = SurgeAPI::Models::AccountRetrieveStatusParams
 
+  class AccountRetrieveUsageParams = SurgeAPI::Models::AccountRetrieveUsageParams
+
   class AccountStatus = SurgeAPI::Models::AccountStatus
 
   class AccountUpdateParams = SurgeAPI::Models::AccountUpdateParams
+
+  class AccountUsage = SurgeAPI::Models::AccountUsage
 
   class AttachmentGetFileParams = SurgeAPI::Models::AttachmentGetFileParams
 
@@ -27,7 +31,17 @@ module SurgeAPI
 
   class BlastCreateParams = SurgeAPI::Models::BlastCreateParams
 
+  class BlockedContact = SurgeAPI::Models::BlockedContact
+
+  class BlockedContactCreateParams = SurgeAPI::Models::BlockedContactCreateParams
+
+  class BlockedContactDeleteParams = SurgeAPI::Models::BlockedContactDeleteParams
+
+  class BlockedContactListParams = SurgeAPI::Models::BlockedContactListParams
+
   class CallEndedWebhookEvent = SurgeAPI::Models::CallEndedWebhookEvent
+
+  class CallFlowEventCreatedWebhookEvent = SurgeAPI::Models::CallFlowEventCreatedWebhookEvent
 
   class Campaign = SurgeAPI::Models::Campaign
 

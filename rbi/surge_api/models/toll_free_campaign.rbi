@@ -52,11 +52,11 @@ module SurgeAPI
           consent_flows:
             T::Array[
               T.any(
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember0::OrHash,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember1::OrHash,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember2::OrHash,
-                SurgeAPI::TollFreeCampaignConsentFlow::UnionMember3::OrHash,
-                SurgeAPI::TollFreeCampaignConsentFlow::Type::OrHash
+                SurgeAPI::TollFreeCampaignConsentFlow::Verbal::OrHash,
+                SurgeAPI::TollFreeCampaignConsentFlow::WebForm::OrHash,
+                SurgeAPI::TollFreeCampaignConsentFlow::WebFormScreenshot::OrHash,
+                SurgeAPI::TollFreeCampaignConsentFlow::Text::OrHash,
+                SurgeAPI::TollFreeCampaignConsentFlow::PaperForm::OrHash
               )
             ],
           description: T.nilable(String),

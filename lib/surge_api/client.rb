@@ -33,6 +33,9 @@ module SurgeAPI
     # @return [SurgeAPI::Resources::Blasts]
     attr_reader :blasts
 
+    # @return [SurgeAPI::Resources::BlockedContacts]
+    attr_reader :blocked_contacts
+
     # @return [SurgeAPI::Resources::Campaigns]
     attr_reader :campaigns
 
@@ -129,6 +132,7 @@ module SurgeAPI
       @attachments = SurgeAPI::Resources::Attachments.new(client: self)
       @audiences = SurgeAPI::Resources::Audiences.new(client: self)
       @blasts = SurgeAPI::Resources::Blasts.new(client: self)
+      @blocked_contacts = SurgeAPI::Resources::BlockedContacts.new(client: self)
       @campaigns = SurgeAPI::Resources::Campaigns.new(client: self)
       @contacts = SurgeAPI::Resources::Contacts.new(client: self)
       @messages = SurgeAPI::Resources::Messages.new(client: self)

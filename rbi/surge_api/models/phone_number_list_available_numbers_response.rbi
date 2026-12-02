@@ -23,7 +23,8 @@ module SurgeAPI
       sig { returns(String) }
       attr_accessor :number
 
-      # Whether the phone number is local or toll-free
+      # The inventory type of the available phone number. Purchased Australian mobile
+      # numbers use the local type.
       sig do
         returns(
           SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type::TaggedSymbol
@@ -46,7 +47,8 @@ module SurgeAPI
         country:,
         # The phone number in E.164 format
         number:,
-        # Whether the phone number is local or toll-free
+        # The inventory type of the available phone number. Purchased Australian mobile
+        # numbers use the local type.
         type:
       )
       end
@@ -88,6 +90,11 @@ module SurgeAPI
             :CA,
             SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Country::TaggedSymbol
           )
+        AU =
+          T.let(
+            :AU,
+            SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Country::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -100,7 +107,8 @@ module SurgeAPI
         end
       end
 
-      # Whether the phone number is local or toll-free
+      # The inventory type of the available phone number. Purchased Australian mobile
+      # numbers use the local type.
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
@@ -121,6 +129,11 @@ module SurgeAPI
         TOLL_FREE =
           T.let(
             :toll_free,
+            SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type::TaggedSymbol
+          )
+        MOBILE =
+          T.let(
+            :mobile,
             SurgeAPI::Models::PhoneNumberListAvailableNumbersResponse::Type::TaggedSymbol
           )
 

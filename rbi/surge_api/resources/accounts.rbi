@@ -140,6 +140,32 @@ module SurgeAPI
       )
       end
 
+      # Returns priced usage for an account between `start_time` (inclusive) and
+      # `end_time` (exclusive).
+      #
+      # Both times must be whole UTC minutes and must fall within the last year. The
+      # window may span at most 90 days. Prices use the project's current plan rates.
+      # Phone number, campaign, and recording storage charges are included when their
+      # billing time falls in the window.
+      sig do
+        params(
+          account_id: String,
+          end_time: Time,
+          start_time: Time,
+          request_options: SurgeAPI::RequestOptions::OrHash
+        ).returns(SurgeAPI::AccountUsage)
+      end
+      def retrieve_usage(
+        # ID of the account.
+        account_id,
+        # Exclusive end of the window. Must be a whole UTC minute.
+        end_time:,
+        # Inclusive start of the window. Must be a whole UTC minute.
+        start_time:,
+        request_options: {}
+      )
+      end
+
       # @api private
       sig { params(client: SurgeAPI::Client).returns(T.attached_class) }
       def self.new(client:)

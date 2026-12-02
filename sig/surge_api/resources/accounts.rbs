@@ -40,6 +40,13 @@ module SurgeAPI
         ?request_options: SurgeAPI::request_opts
       ) -> SurgeAPI::AccountStatus
 
+      def retrieve_usage: (
+        String account_id,
+        end_time: Time,
+        start_time: Time,
+        ?request_options: SurgeAPI::request_opts
+      ) -> SurgeAPI::AccountUsage
+
       def initialize: (client: SurgeAPI::Client) -> void
     end
   end

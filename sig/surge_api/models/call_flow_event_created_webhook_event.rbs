@@ -1,0 +1,194 @@
+module SurgeAPI
+  module Models
+    type call_flow_event_created_webhook_event =
+      {
+        account_id: String,
+        data: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"call_flow_event.created"
+      }
+
+    class CallFlowEventCreatedWebhookEvent < SurgeAPI::Internal::Type::BaseModel
+      attr_accessor account_id: String
+
+      attr_accessor data: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"call_flow_event.created"
+
+      def initialize: (
+        account_id: String,
+        data: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"call_flow_event.created"
+      ) -> void
+
+      def to_hash: -> {
+        account_id: String,
+        data: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"call_flow_event.created"
+      }
+
+      type data =
+        {
+          call: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call,
+          call_flow: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::CallFlow,
+          inputs: ::Hash[Symbol, SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Input],
+          metadata: ::Hash[Symbol, SurgeAPI::Models::CallFlowEventCreatedWebhookEvent::Data::metadata?],
+          name: String
+        }
+
+      class Data < SurgeAPI::Internal::Type::BaseModel
+        attr_accessor call: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call
+
+        attr_accessor call_flow: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::CallFlow
+
+        attr_accessor inputs: ::Hash[Symbol, SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Input]
+
+        attr_accessor metadata: ::Hash[Symbol, SurgeAPI::Models::CallFlowEventCreatedWebhookEvent::Data::metadata?]
+
+        attr_accessor name: String
+
+        def initialize: (
+          call: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call,
+          call_flow: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::CallFlow,
+          inputs: ::Hash[Symbol, SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Input],
+          metadata: ::Hash[Symbol, SurgeAPI::Models::CallFlowEventCreatedWebhookEvent::Data::metadata?],
+          name: String
+        ) -> void
+
+        def to_hash: -> {
+          call: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call,
+          call_flow: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::CallFlow,
+          inputs: ::Hash[Symbol, SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Input],
+          metadata: ::Hash[Symbol, SurgeAPI::Models::CallFlowEventCreatedWebhookEvent::Data::metadata?],
+          name: String
+        }
+
+        type call =
+          {
+            id: String,
+            contact: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call::Contact,
+            from: String?,
+            initiated_at: Time,
+            phone_number_id: String?,
+            to: String?
+          }
+
+        class Call < SurgeAPI::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor contact: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call::Contact
+
+          attr_accessor from: String?
+
+          attr_accessor initiated_at: Time
+
+          attr_accessor phone_number_id: String?
+
+          attr_accessor to: String?
+
+          def initialize: (
+            id: String,
+            contact: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call::Contact,
+            from: String?,
+            initiated_at: Time,
+            phone_number_id: String?,
+            to: String?
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            contact: SurgeAPI::CallFlowEventCreatedWebhookEvent::Data::Call::Contact,
+            from: String?,
+            initiated_at: Time,
+            phone_number_id: String?,
+            to: String?
+          }
+
+          type contact =
+            {
+              id: String,
+              email: String?,
+              first_name: String?,
+              last_name: String?,
+              metadata: ::Hash[Symbol, top],
+              phone_number: String
+            }
+
+          class Contact < SurgeAPI::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor email: String?
+
+            attr_accessor first_name: String?
+
+            attr_accessor last_name: String?
+
+            attr_accessor metadata: ::Hash[Symbol, top]
+
+            attr_accessor phone_number: String
+
+            def initialize: (
+              id: String,
+              email: String?,
+              first_name: String?,
+              last_name: String?,
+              metadata: ::Hash[Symbol, top],
+              phone_number: String
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              email: String?,
+              first_name: String?,
+              last_name: String?,
+              metadata: ::Hash[Symbol, top],
+              phone_number: String
+            }
+          end
+        end
+
+        type call_flow = { id: String, version: Integer }
+
+        class CallFlow < SurgeAPI::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor version: Integer
+
+          def initialize: (id: String, version: Integer) -> void
+
+          def to_hash: -> { id: String, version: Integer }
+        end
+
+        type input = { digits: String?, option: String?, speech: String? }
+
+        class Input < SurgeAPI::Internal::Type::BaseModel
+          attr_accessor digits: String?
+
+          attr_accessor option: String?
+
+          attr_accessor speech: String?
+
+          def initialize: (
+            digits: String?,
+            option: String?,
+            speech: String?
+          ) -> void
+
+          def to_hash: -> { digits: String?, option: String?, speech: String? }
+        end
+
+        type metadata = (String | Float | bool)?
+
+        module Metadata
+          extend SurgeAPI::Internal::Type::Union
+
+          def self?.variants: -> ::Array[SurgeAPI::Models::CallFlowEventCreatedWebhookEvent::Data::metadata]
+        end
+      end
+    end
+  end
+end

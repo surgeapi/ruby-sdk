@@ -3,6 +3,7 @@ module SurgeAPI
     type phone_number_update_params =
       {
         id: String,
+        caller_id_name_id: String?,
         campaign_id: String,
         metadata: ::Hash[Symbol, String],
         name: String
@@ -14,6 +15,8 @@ module SurgeAPI
       include SurgeAPI::Internal::Type::RequestParameters
 
       attr_accessor id: String
+
+      attr_accessor caller_id_name_id: String?
 
       attr_reader campaign_id: String?
 
@@ -29,6 +32,7 @@ module SurgeAPI
 
       def initialize: (
         id: String,
+        ?caller_id_name_id: String?,
         ?campaign_id: String,
         ?metadata: ::Hash[Symbol, String],
         ?name: String,
@@ -37,6 +41,7 @@ module SurgeAPI
 
       def to_hash: -> {
         id: String,
+        caller_id_name_id: String?,
         campaign_id: String,
         metadata: ::Hash[Symbol, String],
         name: String,

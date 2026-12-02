@@ -3,6 +3,9 @@
 module SurgeAPI
   module Resources
     class Users
+      # Some parameter documentations has been truncated, see
+      # {SurgeAPI::Models::UserCreateParams} for more details.
+      #
       # Creates a new User object.
       #
       # @overload create(account_id, first_name:, last_name: nil, metadata: nil, photo_url: nil, request_options: {})
@@ -15,7 +18,7 @@ module SurgeAPI
       #
       # @param metadata [Hash{Symbol=>String}] Set of key-value pairs that will be stored with the object.
       #
-      # @param photo_url [String] URL of a photo to be used as the user's avatar.
+      # @param photo_url [String, nil] HTTPS URL on port 443 with a public host and no credentials. Set to null to clea
       #
       # @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -53,7 +56,14 @@ module SurgeAPI
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {SurgeAPI::Models::UserUpdateParams} for more details.
+      #
       # Updates an existing User object.
+      #
+      # This endpoint validates every submitted `photo_url`, including a URL already
+      # stored on the user. Omit `photo_url` to keep the current avatar when you update
+      # other fields. Send `null` to clear it.
       #
       # @overload update(id, first_name:, last_name: nil, metadata: nil, photo_url: nil, request_options: {})
       #
@@ -65,7 +75,7 @@ module SurgeAPI
       #
       # @param metadata [Hash{Symbol=>String}] Set of key-value pairs that will be stored with the object.
       #
-      # @param photo_url [String] URL of a photo to be used as the user's avatar.
+      # @param photo_url [String, nil] HTTPS URL on port 443 with a public host and no credentials. Set to null to clea
       #
       # @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}, nil]
       #

@@ -13,12 +13,6 @@ module SurgeAPI
       #   @return [String]
       required :account_id, String
 
-      # @!attribute type
-      #   Whether to search for local or toll-free numbers.
-      #
-      #   @return [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type]
-      required :type, enum: -> { SurgeAPI::PhoneNumberListAvailableNumbersParams::Type }
-
       # @!attribute after
       #   Cursor for forward pagination. Use the next_cursor from a previous response.
       #
@@ -26,7 +20,7 @@ module SurgeAPI
       optional :after, String
 
       # @!attribute area_code
-      #   Filter by 3-digit area code.
+      #   Filter by 3-digit area code for US and Canadian numbers.
       #
       #   @return [String, nil]
       optional :area_code, String
@@ -44,34 +38,30 @@ module SurgeAPI
       #   @return [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Country, nil]
       optional :country, enum: -> { SurgeAPI::PhoneNumberListAvailableNumbersParams::Country }
 
-      # @!method initialize(account_id:, type:, after: nil, area_code: nil, before: nil, country: nil, request_options: {})
+      # @!attribute type
+      #   Number type to search for. For US and Canada, specify local or toll_free, or
+      #   supply an area code to infer the type. Defaults to mobile for AU.
+      #
+      #   @return [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type, nil]
+      optional :type, enum: -> { SurgeAPI::PhoneNumberListAvailableNumbersParams::Type }
+
+      # @!method initialize(account_id:, after: nil, area_code: nil, before: nil, country: nil, type: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {SurgeAPI::Models::PhoneNumberListAvailableNumbersParams} for more details.
       #
       #   @param account_id [String] The account ID to list available phone numbers for.
       #
-      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type] Whether to search for local or toll-free numbers.
-      #
       #   @param after [String] Cursor for forward pagination. Use the next_cursor from a previous response.
       #
-      #   @param area_code [String] Filter by 3-digit area code.
+      #   @param area_code [String] Filter by 3-digit area code for US and Canadian numbers.
       #
       #   @param before [String] Cursor for backward pagination. Use the previous_cursor from a previous response
       #
       #   @param country [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Country] ISO country code to search in.
       #
+      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberListAvailableNumbersParams::Type] Number type to search for. For US and Canada, specify local or toll_free, or sup
+      #
       #   @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}]
-
-      # Whether to search for local or toll-free numbers.
-      module Type
-        extend SurgeAPI::Internal::Type::Enum
-
-        LOCAL = :local
-        TOLL_FREE = :toll_free
-
-        # @!method self.values
-        #   @return [Array<Symbol>]
-      end
 
       # ISO country code to search in.
       module Country
@@ -79,6 +69,20 @@ module SurgeAPI
 
         US = :US
         CA = :CA
+        AU = :AU
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Number type to search for. For US and Canada, specify local or toll_free, or
+      # supply an area code to infer the type. Defaults to mobile for AU.
+      module Type
+        extend SurgeAPI::Internal::Type::Enum
+
+        LOCAL = :local
+        TOLL_FREE = :toll_free
+        MOBILE = :mobile
 
         # @!method self.values
         #   @return [Array<Symbol>]

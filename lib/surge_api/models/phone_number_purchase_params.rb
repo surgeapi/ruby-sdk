@@ -20,6 +20,13 @@ module SurgeAPI
       #   @return [String, nil]
       optional :area_code, String
 
+      # @!attribute country
+      #   ISO country code for inventory. AU requires an approved Australia registration
+      #   and searches mobile numbers only.
+      #
+      #   @return [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Country, nil]
+      optional :country, enum: -> { SurgeAPI::PhoneNumberPurchaseParams::Country }
+
       # @!attribute latitude
       #   Latitude to search for nearby phone numbers. Must be used with longitude. If
       #   provided without type, type will be inferred as 'local'.
@@ -55,19 +62,21 @@ module SurgeAPI
       optional :phone_number, String
 
       # @!attribute type
-      #   Whether the phone number is local or toll-free. Can be omitted if area_code or
-      #   latitude/longitude are provided.
+      #   Number type to search for. Defaults to mobile for AU. For US and Canada, the
+      #   type can be inferred from area_code or latitude and longitude.
       #
       #   @return [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Type, nil]
       optional :type, enum: -> { SurgeAPI::PhoneNumberPurchaseParams::Type }
 
-      # @!method initialize(account_id:, area_code: nil, latitude: nil, longitude: nil, metadata: nil, name: nil, phone_number: nil, type: nil, request_options: {})
+      # @!method initialize(account_id:, area_code: nil, country: nil, latitude: nil, longitude: nil, metadata: nil, name: nil, phone_number: nil, type: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {SurgeAPI::Models::PhoneNumberPurchaseParams} for more details.
       #
       #   @param account_id [String] The account for which the phone number should be created.
       #
       #   @param area_code [String] The desired area code for this phone number. If provided without type, the type
+      #
+      #   @param country [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Country] ISO country code for inventory. AU requires an approved Australia registration a
       #
       #   @param latitude [Float] Latitude to search for nearby phone numbers. Must be used with longitude. If pro
       #
@@ -79,17 +88,31 @@ module SurgeAPI
       #
       #   @param phone_number [String] The exact phone number to purchase in E.164 format. When provided, all other sea
       #
-      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Type] Whether the phone number is local or toll-free. Can be omitted if area_code or l
+      #   @param type [Symbol, SurgeAPI::Models::PhoneNumberPurchaseParams::Type] Number type to search for. Defaults to mobile for AU. For US and Canada, the typ
       #
       #   @param request_options [SurgeAPI::RequestOptions, Hash{Symbol=>Object}]
 
-      # Whether the phone number is local or toll-free. Can be omitted if area_code or
-      # latitude/longitude are provided.
+      # ISO country code for inventory. AU requires an approved Australia registration
+      # and searches mobile numbers only.
+      module Country
+        extend SurgeAPI::Internal::Type::Enum
+
+        US = :US
+        CA = :CA
+        AU = :AU
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Number type to search for. Defaults to mobile for AU. For US and Canada, the
+      # type can be inferred from area_code or latitude and longitude.
       module Type
         extend SurgeAPI::Internal::Type::Enum
 
         LOCAL = :local
         TOLL_FREE = :toll_free
+        MOBILE = :mobile
 
         # @!method self.values
         #   @return [Array<Symbol>]

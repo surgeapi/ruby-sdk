@@ -28,6 +28,9 @@ module SurgeAPI
     sig { returns(SurgeAPI::Resources::Blasts) }
     attr_reader :blasts
 
+    sig { returns(SurgeAPI::Resources::BlockedContacts) }
+    attr_reader :blocked_contacts
+
     sig { returns(SurgeAPI::Resources::Campaigns) }
     attr_reader :campaigns
 

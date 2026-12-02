@@ -18,7 +18,7 @@ module SurgeAPI
       #
       # @param contacts [Array<String>] Deprecated. Use `to` instead.
       #
-      # @param from [String] The phone number from which to send the blast. This can be either the phone numb
+      # @param from [String] The sender for the blast. This can be either the phone number in E.164 format or
       #
       # @param name [String] Optional name for the blast.
       #

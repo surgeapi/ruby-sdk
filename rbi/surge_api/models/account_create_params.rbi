@@ -148,15 +148,24 @@ module SurgeAPI
         attr_accessor :email
 
         # The value of the identifier whose type is specified in the identifier_type
-        # field. For EIN, can be formatted with or without the hyphen. For CBN, must be
-        # exactly 9 digits. For VAT, provide only the numeric portion, between 2 and 20
-        # digits.
+        # field. For EIN, can be formatted with or without the hyphen. For CBN, provide 9
+        # digits; spaces and hyphens are removed. For canadian_registry_id, provide 2 to
+        # 21 characters including any letters, leading zeros, spaces, or hyphens (e.g.
+        # BC1234567). For VAT, provide only the numeric portion, between 2 and 20 digits.
         sig { returns(T.nilable(String)) }
         attr_accessor :identifier
 
         # The type of identifier being provided for the organization. Use "ein" for US
-        # organizations, "cbn" for Canadian organizations, or "vat" for supported
-        # international organizations.
+        # organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+        # for a Canadian corporation number or Registry ID, or "vat" for supported
+        # international organizations. For Canadian organizations, prefer the BN if it
+        # appears in
+        # [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+        # [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+        # site shows the BN, use the corporation number or Registry ID from the business
+        # listing. If the business is not listed in either registry, email registration
+        # documentation to support@surge.app; an additional $11 appeal fee is required to
+        # register.
         sig do
           returns(
             T.nilable(
@@ -290,13 +299,22 @@ module SurgeAPI
           # `@dtprecisionauto.com`)
           email: nil,
           # The value of the identifier whose type is specified in the identifier_type
-          # field. For EIN, can be formatted with or without the hyphen. For CBN, must be
-          # exactly 9 digits. For VAT, provide only the numeric portion, between 2 and 20
-          # digits.
+          # field. For EIN, can be formatted with or without the hyphen. For CBN, provide 9
+          # digits; spaces and hyphens are removed. For canadian_registry_id, provide 2 to
+          # 21 characters including any letters, leading zeros, spaces, or hyphens (e.g.
+          # BC1234567). For VAT, provide only the numeric portion, between 2 and 20 digits.
           identifier: nil,
           # The type of identifier being provided for the organization. Use "ein" for US
-          # organizations, "cbn" for Canadian organizations, or "vat" for supported
-          # international organizations.
+          # organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+          # for a Canadian corporation number or Registry ID, or "vat" for supported
+          # international organizations. For Canadian organizations, prefer the BN if it
+          # appears in
+          # [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+          # [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+          # site shows the BN, use the corporation number or Registry ID from the business
+          # listing. If the business is not listed in either registry, email registration
+          # documentation to support@surge.app; an additional $11 appeal fee is required to
+          # register.
           identifier_type: nil,
           # The industry in which the organization operates.
           industry: nil,
@@ -617,8 +635,16 @@ module SurgeAPI
         end
 
         # The type of identifier being provided for the organization. Use "ein" for US
-        # organizations, "cbn" for Canadian organizations, or "vat" for supported
-        # international organizations.
+        # organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+        # for a Canadian corporation number or Registry ID, or "vat" for supported
+        # international organizations. For Canadian organizations, prefer the BN if it
+        # appears in
+        # [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+        # [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+        # site shows the BN, use the corporation number or Registry ID from the business
+        # listing. If the business is not listed in either registry, email registration
+        # documentation to support@surge.app; an additional $11 appeal fee is required to
+        # register.
         module IdentifierType
           extend SurgeAPI::Internal::Type::Enum
 
@@ -639,6 +665,11 @@ module SurgeAPI
           CBN =
             T.let(
               :cbn,
+              SurgeAPI::AccountCreateParams::Organization::IdentifierType::TaggedSymbol
+            )
+          CANADIAN_REGISTRY_ID =
+            T.let(
+              :canadian_registry_id,
               SurgeAPI::AccountCreateParams::Organization::IdentifierType::TaggedSymbol
             )
           VAT =
