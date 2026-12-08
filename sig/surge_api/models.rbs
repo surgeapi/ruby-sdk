@@ -41,6 +41,12 @@ module SurgeAPI
 
   class CallEndedWebhookEvent = SurgeAPI::Models::CallEndedWebhookEvent
 
+  class CallerIDNameApprovedWebhookEvent = SurgeAPI::Models::CallerIDNameApprovedWebhookEvent
+
+  class CallerIDNameRejectedWebhookEvent = SurgeAPI::Models::CallerIDNameRejectedWebhookEvent
+
+  class CallerIDNameSubmittedWebhookEvent = SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent
+
   class CallFlowEventCreatedWebhookEvent = SurgeAPI::Models::CallFlowEventCreatedWebhookEvent
 
   class Campaign = SurgeAPI::Models::Campaign
@@ -102,6 +108,8 @@ module SurgeAPI
   class MessageRetrieveParams = SurgeAPI::Models::MessageRetrieveParams
 
   class MessageSentWebhookEvent = SurgeAPI::Models::MessageSentWebhookEvent
+
+  class NumberImportFailedWebhookEvent = SurgeAPI::Models::NumberImportFailedWebhookEvent
 
   class Organization = SurgeAPI::Models::Organization
 
