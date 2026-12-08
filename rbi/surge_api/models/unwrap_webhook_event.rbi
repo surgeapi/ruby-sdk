@@ -22,6 +22,7 @@ module SurgeAPI
             SurgeAPI::MessageFailedWebhookEvent,
             SurgeAPI::MessageReceivedWebhookEvent,
             SurgeAPI::MessageSentWebhookEvent,
+            SurgeAPI::NumberImportFailedWebhookEvent,
             SurgeAPI::PhoneNumberAttachedToCampaignWebhookEvent,
             SurgeAPI::PhoneNumberImportedWebhookEvent,
             SurgeAPI::RecordingCompletedWebhookEvent,

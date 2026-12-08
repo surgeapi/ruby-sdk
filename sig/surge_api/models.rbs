@@ -103,6 +103,8 @@ module SurgeAPI
 
   class MessageSentWebhookEvent = SurgeAPI::Models::MessageSentWebhookEvent
 
+  class NumberImportFailedWebhookEvent = SurgeAPI::Models::NumberImportFailedWebhookEvent
+
   class Organization = SurgeAPI::Models::Organization
 
   class PhoneNumber = SurgeAPI::Models::PhoneNumber
