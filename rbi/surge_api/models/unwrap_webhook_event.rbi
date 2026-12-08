@@ -10,6 +10,9 @@ module SurgeAPI
           T.any(
             SurgeAPI::CallEndedWebhookEvent,
             SurgeAPI::CallFlowEventCreatedWebhookEvent,
+            SurgeAPI::CallerIDNameApprovedWebhookEvent,
+            SurgeAPI::CallerIDNameRejectedWebhookEvent,
+            SurgeAPI::CallerIDNameSubmittedWebhookEvent,
             SurgeAPI::CampaignApprovedWebhookEvent,
             SurgeAPI::CampaignRejectedWebhookEvent,
             SurgeAPI::CampaignSubmittedWebhookEvent,

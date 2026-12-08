@@ -16,8 +16,8 @@ module SurgeAPI
       attr_accessor :id
 
       # The outbound caller ID name registration ID (`cin_...`) from the same account.
-      # Use null to clear the assignment. Assignment requires an eligible local number
-      # that is active, fully provisioned, and unreleased.
+      # Use null to clear the assignment. Assignment requires an eligible US local
+      # number that is active, fully provisioned, and unreleased.
       sig { returns(T.nilable(String)) }
       attr_accessor :caller_id_name_id
 
@@ -56,8 +56,8 @@ module SurgeAPI
         # The ID of the phone number to update.
         id:,
         # The outbound caller ID name registration ID (`cin_...`) from the same account.
-        # Use null to clear the assignment. Assignment requires an eligible local number
-        # that is active, fully provisioned, and unreleased.
+        # Use null to clear the assignment. Assignment requires an eligible US local
+        # number that is active, fully provisioned, and unreleased.
         caller_id_name_id: nil,
         # Campaign ID to attach this number to (`cpn_...`).
         campaign_id: nil,

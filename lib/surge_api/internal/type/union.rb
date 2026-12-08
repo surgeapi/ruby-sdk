@@ -12,7 +12,7 @@ module SurgeAPI
       #     puts(unwrap_webhook_event.account_id)
       #   when SurgeAPI::CallFlowEventCreatedWebhookEvent
       #     puts(unwrap_webhook_event.data)
-      #   when SurgeAPI::CampaignApprovedWebhookEvent
+      #   when SurgeAPI::CallerIDNameApprovedWebhookEvent
       #     puts(unwrap_webhook_event.timestamp)
       #   else
       #     puts(unwrap_webhook_event)
@@ -24,7 +24,7 @@ module SurgeAPI
       #     puts(account_id)
       #   in {type: :"call_flow_event.created", account_id: account_id, data: data, timestamp: timestamp}
       #     puts(data)
-      #   in {type: :"campaign.approved", account_id: account_id, data: data, timestamp: timestamp}
+      #   in {type: :"caller_id_name.approved", account_id: account_id, data: data, timestamp: timestamp}
       #     puts(timestamp)
       #   else
       #     puts(unwrap_webhook_event)

@@ -81,6 +81,12 @@ module SurgeAPI
 
   CallEndedWebhookEvent = SurgeAPI::Models::CallEndedWebhookEvent
 
+  CallerIDNameApprovedWebhookEvent = SurgeAPI::Models::CallerIDNameApprovedWebhookEvent
+
+  CallerIDNameRejectedWebhookEvent = SurgeAPI::Models::CallerIDNameRejectedWebhookEvent
+
+  CallerIDNameSubmittedWebhookEvent = SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent
+
   CallFlowEventCreatedWebhookEvent = SurgeAPI::Models::CallFlowEventCreatedWebhookEvent
 
   Campaign = SurgeAPI::Models::Campaign

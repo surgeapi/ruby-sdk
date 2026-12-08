@@ -1,0 +1,72 @@
+module SurgeAPI
+  module Models
+    type caller_id_name_submitted_webhook_event =
+      {
+        account_id: String,
+        data: SurgeAPI::CallerIDNameSubmittedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"caller_id_name.submitted"
+      }
+
+    class CallerIDNameSubmittedWebhookEvent < SurgeAPI::Internal::Type::BaseModel
+      attr_accessor account_id: String
+
+      attr_accessor data: SurgeAPI::CallerIDNameSubmittedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"caller_id_name.submitted"
+
+      def initialize: (
+        account_id: String,
+        data: SurgeAPI::CallerIDNameSubmittedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"caller_id_name.submitted"
+      ) -> void
+
+      def to_hash: -> {
+        account_id: String,
+        data: SurgeAPI::CallerIDNameSubmittedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"caller_id_name.submitted"
+      }
+
+      type data =
+        {
+          id: String,
+          display_name: String,
+          status: SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent::Data::status
+        }
+
+      class Data < SurgeAPI::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor display_name: String
+
+        attr_accessor status: SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent::Data::status
+
+        def initialize: (
+          id: String,
+          display_name: String,
+          status: SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent::Data::status
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          display_name: String,
+          status: SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent::Data::status
+        }
+
+        type status = :in_review
+
+        module Status
+          extend SurgeAPI::Internal::Type::Enum
+
+          IN_REVIEW: :in_review
+
+          def self?.values: -> ::Array[SurgeAPI::Models::CallerIDNameSubmittedWebhookEvent::Data::status]
+        end
+      end
+    end
+  end
+end
