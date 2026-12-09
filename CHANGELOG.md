@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.28.0](https://github.com/surgeapi/ruby-sdk/compare/v0.27.0...v0.28.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add caller ID name webhooks and clarify US eligibility ([b08fbde](https://github.com/surgeapi/ruby-sdk/commit/b08fbdea30cf976943b261b8c181fd0611544b07))
+* **api:** add the number import failure webhook ([d85b8ce](https://github.com/surgeapi/ruby-sdk/commit/d85b8ce4d3216c27ae97da3251c0fe9cb687ec6c))
+
 ## [0.27.0](https://github.com/surgeapi/ruby-sdk/compare/v0.26.0...v0.27.0) (2026-12-02)
 
 
