@@ -1,0 +1,58 @@
+module SurgeAPI
+  module Models
+    type number_import_failed_webhook_event =
+      {
+        account_id: String,
+        data: SurgeAPI::NumberImportFailedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"number_import.failed"
+      }
+
+    class NumberImportFailedWebhookEvent < SurgeAPI::Internal::Type::BaseModel
+      attr_accessor account_id: String
+
+      attr_accessor data: SurgeAPI::NumberImportFailedWebhookEvent::Data
+
+      attr_accessor timestamp: Time
+
+      attr_accessor type: :"number_import.failed"
+
+      def initialize: (
+        account_id: String,
+        data: SurgeAPI::NumberImportFailedWebhookEvent::Data,
+        timestamp: Time,
+        ?type: :"number_import.failed"
+      ) -> void
+
+      def to_hash: -> {
+        account_id: String,
+        data: SurgeAPI::NumberImportFailedWebhookEvent::Data,
+        timestamp: Time,
+        type: :"number_import.failed"
+      }
+
+      type data =
+        { id: String, failure_reason: String, phone_numbers: ::Array[String] }
+
+      class Data < SurgeAPI::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor failure_reason: String
+
+        attr_accessor phone_numbers: ::Array[String]
+
+        def initialize: (
+          id: String,
+          failure_reason: String,
+          phone_numbers: ::Array[String]
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          failure_reason: String,
+          phone_numbers: ::Array[String]
+        }
+      end
+    end
+  end
+end

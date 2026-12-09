@@ -12,6 +12,9 @@ module SurgeAPI
           T.any(
             SurgeAPI::CallEndedWebhookEvent,
             SurgeAPI::CallFlowEventCreatedWebhookEvent,
+            SurgeAPI::CallerIDNameApprovedWebhookEvent,
+            SurgeAPI::CallerIDNameRejectedWebhookEvent,
+            SurgeAPI::CallerIDNameSubmittedWebhookEvent,
             SurgeAPI::CampaignApprovedWebhookEvent,
             SurgeAPI::CampaignRejectedWebhookEvent,
             SurgeAPI::CampaignSubmittedWebhookEvent,
@@ -24,6 +27,7 @@ module SurgeAPI
             SurgeAPI::MessageFailedWebhookEvent,
             SurgeAPI::MessageReceivedWebhookEvent,
             SurgeAPI::MessageSentWebhookEvent,
+            SurgeAPI::NumberImportFailedWebhookEvent,
             SurgeAPI::PhoneNumberAttachedToCampaignWebhookEvent,
             SurgeAPI::PhoneNumberImportedWebhookEvent,
             SurgeAPI::RecordingCompletedWebhookEvent,
